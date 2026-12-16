@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>WILDWIRE — The World Got Weird</title>
+<style>
+:root{--bg:#090b10;--panel:#11151e;--panel2:#171d28;--line:#252d3b;--text:#f3f5f8;--muted:#929cad;--lime:#c8ff4d;--red:#ff5364;--blue:#70b7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#202a39 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b10eF;backdrop-filter:blur(16px);z-index:10}
+.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:27px;font-weight:1000;letter-spacing:-1.8px}.brand span{color:var(--lime)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:800;margin-left:12px}.live{display:flex;align-items:center;gap:8px;color:#c5cfdb;font-size:12px;font-weight:800;letter-spacing:1px}.dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.35}}
+nav{display:flex;gap:7px;overflow:auto;padding:0 0 14px}nav button,.filters button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:7px;padding:8px 13px;font-weight:800;cursor:pointer;white-space:nowrap}nav button.active,nav button:hover,.filters button.active{color:var(--lime);border-color:#52672c;background:#c8ff4d0d}
+.hero{padding:48px 0 30px;display:grid;grid-template-columns:1.5fr .8fr;gap:24px;align-items:stretch}.eyebrow{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-4px;margin:14px 0}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);max-width:570px;font-size:16px}.hero-card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#1a2330,#10141d);padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px}.hero-card strong{font-size:19px;line-height:1.25}.hero-card .big{font-size:52px;font-weight:1000;color:var(--lime);line-height:1}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0 18px;flex-wrap:wrap}.section-title{font-size:23px;font-weight:950;letter-spacing:-.8px}.section-title span{color:var(--lime)}.filters{display:flex;gap:5px;flex-wrap:wrap}.search{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:8px;min-width:220px;outline:none}.search:focus{border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:40px}.story{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:270px;transition:.2s}.story:hover{transform:translateY(-3px);border-color:#596b3c}.story-top{height:8px;background:linear-gradient(90deg,var(--lime),#6f9a2c)}.story-body{padding:18px;display:flex;flex-direction:column;flex:1}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.category{color:var(--lime)}.story h3{font-size:19px;line-height:1.2;letter-spacing:-.4px;margin:14px 0 9px}.story p{color:var(--muted);font-size:13px;margin:0 0 18px}.story-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.read{color:var(--lime);font-weight:900}.save{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}.save.saved{color:var(--lime)}
+.status{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}.status strong{color:var(--text)}.bottom{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.disclaimer{max-width:720px}.refresh{border:1px solid #52672c;background:#c8ff4d12;color:var(--lime);padding:9px 13px;border-radius:8px;font-weight:900;cursor:pointer}.refresh:disabled{opacity:.5;cursor:wait}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:570px){.wrap{padding:0 15px}.top{height:66px}.tag{display:none}.hero{padding:34px 0 20px}.hero h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.search{width:100%}.toolbar{align-items:stretch}.filters{overflow:auto;flex-wrap:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><a class="brand" href="#">WILD<span>WIRE</span><span class="tag">THE WORLD GOT WEIRD</span></a><div class="live"><i class="dot"></i> LIVE STORY FEED</div></div>
+ <nav id="nav">
+  <button class="active" data-cat="all">ALL THE WILD</button><button data-cat="United States">U.S. CHAOS</button><button data-cat="World">WORLD</button><button data-cat="Weird">WEIRD & WONDERFUL</button><button data-cat="Science">SCIENCE</button><button data-cat="Saved">SAVED</button>
+ </nav>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <div><div class="eyebrow">Breaking the ordinary · Updated live</div><h1>REALITY IS<br><em>GETTING WEIRD.</em></h1><p>The wildest, strangest and most unbelievable headlines from across the planet. No made-up madness. Just the real world doing its thing.</p></div>
+  <aside class="hero-card"><div class="eyebrow">Your daily dose of what?!</div><div class="big">WTF<br>WORLD.</div><strong>Strange stories. Surprising discoveries. Headlines you have to read twice.</strong></aside>
+ </section>
+ <div class="toolbar"><div class="section-title">LATEST <span>WILD</span> STORIES</div><input id="search" class="search" placeholder="Search headlines..." aria-label="Search headlines"><button class="refresh" id="refresh">↻ Refresh feed</button></div>
+ <div class="toolbar" style="margin-top:-8px"><div class="filters" id="filters"><button class="active" data-filter="latest">Latest</button><button data-filter="popular">Top picks</button></div><small id="updated" style="color:var(--muted)">Connecting to live headlines…</small></div>
+ <section class="grid" id="stories"><div class="status"><strong>Loading the weird…</strong><br>Pulling fresh headlines from around the world.</div></section>
+</main>
+<footer class="wrap bottom"><div class="disclaimer">WILDWIRE aggregates headlines from news publishers. Stories open at their original source. Headlines and summaries are supplied by publishers; check the source article for full context and updates.</div><div>WILDWIRE © 2026 · STAY CURIOUS.</div></footer>
+<script>
+const feeds=[
+ {label:"United States",q:'(weird OR bizarre OR unusual OR strange OR unbelievable) news United States'},
+ {label:"World",q:'(weird OR bizarre OR unusual OR strange OR unbelievable) news world'},
+ {label:"Weird",q:'weird news odd stories unusual events'},
+ {label:"Science",q:'strange science discoveries animals space technology news'}
+];
+let stories=[],activeCat="all",activeFilter="latest",saved=new Set(JSON.parse(localStorage.getItem("wildwireSaved")||"[]"));
+const $=s=>document.querySelector(s);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function timeAgo(date){let n=Math.max(0,Math.floor((Date.now()-new Date(date).getTime())/60000));if(!isFinite(n))return "Recently";if(n<60)return n+"m ago";if(n<1440)return Math.floor(n/60)+"h ago";return Math.floor(n/1440)+"d ago"}
+function cleanTitle(t){return (t||"").replace(/ - [^-]+$/,"").trim()}
+function render(){
+ let q=$("#search").value.toLowerCase(),list=stories.filter(s=>(activeCat==="all"||activeCat==="Saved"&&saved.has(s.id)||s.category===activeCat)&&(!q||(s.title+" "+s.source+" "+s.description).toLowerCase().includes(q)));
+ if(activeCat==="Saved")list=stories.filter(s=>saved.has(s.id));
+ if(activeFilter==="popular")list=[...list].sort((a,b)=>a.title.length-b.title.length);
+ $("#stories").innerHTML=list.length?list.map(s=>`<article class="story"><div class="story-top"></div><div class="story-body"><div class="meta"><span class="category">${esc(s.category)}</span><span>${esc(timeAgo(s.date))}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.description||"Open the original report for the full story and latest details.")}</p><div class="story-foot"><span>${esc(s.source)}</span><span><a class="read" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">READ STORY ↗</a> <button class="save ${saved.has(s.id)?"saved":""}" data-save="${esc(s.id)}" aria-label="Save story">${saved.has(s.id)?"★":"☆"}</button></span></div></div></article>`).join(""):`<div class="status"><strong>No stories found.</strong><br>Try another search or category.</div>`;
+ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{let id=b.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem("wildwireSaved",JSON.stringify([...saved]));render()});
+}
+async function load(){
+ const btn=$("#refresh");btn.disabled=true;btn.textContent="↻ Loading…";
+ $("#stories").innerHTML='<div class="status"><strong>Scanning the planet…</strong><br>Fetching the latest headlines.</div>';
+ let results=[];
+ await Promise.all(feeds.map(async f=>{
+  try{
+   const rss="https://news.google.com/rss/search?q="+encodeURIComponent(f.q)+"&hl=en-US&gl=US&ceid=US:en";
+   const url="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss);
+   const r=await fetch(url);if(!r.ok)throw Error("Feed unavailable");const data=await r.json();
+   (data.items||[]).forEach((item,i)=>{
+    let title=cleanTitle(item.title),link=item.link||"#",source=(item.author||"News source").replace(/^https?:\/\//,"").slice(0,45);
+    let desc=(item.description||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim().slice(0,190);
+    results.push({id:btoa(unescape(encodeURIComponent(title+link))).replace(/[^a-zA-Z0-9]/g,"").slice(0,32),title,link,source,description:desc,date:item.pubDate||new Date().toISOString(),category:f.label});
+   });
+  }catch(e){console.warn("Could not load",f.label,e)}
+ }));
+ const seen=new Set();stories=results.filter(s=>{let k=s.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ $("#updated").textContent=stories.length?"Updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" · "+stories.length+" headlines":"Live feed unavailable — check your connection and refresh.";
+ if(!stories.length)$("#stories").innerHTML='<div class="status"><strong>Could not reach the live feed.</strong><br>Try refreshing in a moment. Your browser needs an internet connection to load headlines.</div>';
+ else render();
+ btn.disabled=false;btn.textContent="↻ Refresh feed";
+}
+$("#nav").addEventListener("click",e=>{let b=e.target.closest("button[data-cat]");if(!b)return;activeCat=b.dataset.cat;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("#filters").addEventListener("click",e=>{let b=e.target.closest("button[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("#search").addEventListener("input",render);$("#refresh").addEventListener("click",load);
+load();setInterval(load,15*60*1000);
+</script>
+</body></html>
