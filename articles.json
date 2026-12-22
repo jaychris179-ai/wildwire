@@ -1,6 +1,66 @@
 [
   {
     "cat": 5,
+    "title": "A Mammal Smaller Than a Nickel's Weight Was Hiding in Colorado",
+    "summary": "University of Colorado Boulder researchers have identified a previously undescribed shrew from the San Juan Mountains. The Miipuvuchi shrew, scientifically named Sorex miipuvuchi, is roughly three inches long and weighs less than a nickel. Its name draws on the Ute word for tiny.\n\nUnusually small skulls first drew researchers' attention to specimens collected in the mountains. Detailed imaging and genetic analysis supported the identification of a distinct species. The university describes it as the first new US land mammal discovered from newly collected specimens in more than eight decades. Its known range is limited to a portion of southwestern Colorado.",
+    "source": "Longmont Leader",
+    "url": "https://www.longmontleader.com/local-news/colorado-shrew-discovery/",
+    "date": "2026-12-22",
+    "imageAlt": "A tiny long-snouted shrew in the Colorado mountains beside an illustrated coin",
+    "desc": "University of Colorado Boulder researchers have identified a previously undescribed shrew from the San Juan Mountains. The Miipuvuchi shrew, scientifically named Sorex miipuvuchi, is roughly three inches long and weighs less than a nickel. Its name draws on the Ute word for tiny.",
+    "owned": false,
+    "image": "art/2026-12-22-colorado-shrew.svg"
+  },
+  {
+    "cat": 2,
+    "title": "A Christmas Toilet Becomes a Missouri Charity Tradition",
+    "summary": "A construction crew's forgotten portable toilet in Lee's Summit, Missouri, became an unlikely holiday attraction in 2017. Troy Jackson and his daughter Harper covered it in Christmas lights, and the unusual display began drawing visitors who wanted pictures.\n\nNow in its tenth season, the project has become a community food drive benefiting local charity Coldwater. Volunteers help decorate the toilets, which are supplied and maintained by a portable sanitation company. This year, organizers are collecting peanut butter to help feed local schoolchildren.",
+    "source": "UPI",
+    "url": "https://www.upi.com/Odd_News/2026/12/21/lees-summit-missouri-magic-potty/6381797873163/",
+    "date": "2026-12-21",
+    "imageAlt": "A portable toilet decorated with Christmas lights beside donated food in a winter landscape",
+    "desc": "A construction crew's forgotten portable toilet in Lee's Summit, Missouri, became an unlikely holiday attraction in 2017. Troy Jackson and his daughter Harper covered it in Christmas lights, and the unusual display began drawing visitors who wanted pictures.",
+    "owned": false,
+    "image": "art/2026-12-22-magic-potty.svg"
+  },
+  {
+    "cat": 2,
+    "title": "An Ancient Indiana Earthwork Still Marks the Winter Solstice",
+    "summary": "People gathered at Angel Mounds State Historic Site near Evansville, Indiana, to observe a seasonal alignment created by the area's Indigenous builders centuries ago. The position of the winter sunset relative to the earthen monuments offers a striking example of their astronomical knowledge.\n\nThe site was an important center of Mississippian civilization. Archaeologists have identified relationships between its structures and celestial cycles, although the specific purposes of the alignments remain a subject of research. The December gatherings also offer an opportunity to recognize the living cultural connections of Native American descendants to the site.",
+    "source": "Associated Press",
+    "url": "https://apnews.com/article/737bd827cd36c55c119cad5fa4cd7cc6",
+    "date": "2026-12-21",
+    "imageAlt": "A low winter sun over an Indigenous earthen mound with visitors observing from a distance",
+    "desc": "People gathered at Angel Mounds State Historic Site near Evansville, Indiana, to observe a seasonal alignment created by the area's Indigenous builders centuries ago. The position of the winter sunset relative to the earthen monuments offers a striking example of their astronomical knowledge.",
+    "owned": false,
+    "image": "art/2026-12-22-angel-mounds.svg"
+  },
+  {
+    "cat": 3,
+    "title": "Thailand's Runaway Capybara Decides to Walk Home",
+    "summary": "A search for two escaped capybaras in northern Thailand ended when the second animal returned without assistance. The pair left their enclosure in the Mae Hi area of Pai district on December 16. Rescue volunteers recovered one, but the other, known as Kapi, remained missing despite searches that included drones.\n\nThe animal's caretaker subsequently reported that Kapi had made its own way back to the property. Both animals were safely home, bringing an end to a search that attracted considerable attention on social media. Capybaras are native to South America and are the largest living rodents.",
+    "source": "Khaosod English",
+    "url": "https://www.khaosodenglish.com/life/2026/12/20/missing-pai-capybara-walks-home-after-nearly-four-days/",
+    "date": "2026-12-20",
+    "imageAlt": "A capybara approaching an open enclosure gate in the hills of northern Thailand",
+    "desc": "A search for two escaped capybaras in northern Thailand ended when the second animal returned without assistance. The pair left their enclosure in the Mae Hi area of Pai district on December 16. Rescue volunteers recovered one, but the other, known as Kapi, remained missing despite searches that included drones.",
+    "owned": false,
+    "image": "art/2026-12-22-capybara-home.svg"
+  },
+  {
+    "cat": 5,
+    "title": "A Cosmic Hydrogen Flash Could Explain the Famous Wow! Signal",
+    "summary": "A radio signal detected by Ohio State University's Big Ear telescope on August 15, 1977, has resisted a definitive explanation for decades. Researchers have now proposed that cold interstellar hydrogen could produce a sudden, powerful radio emission when stimulated by an energetic astrophysical event, such as a flare from a magnetar.\n\nThe team's work, published in The Astrophysical Journal, draws on observations of weaker signals associated with hydrogen clouds. The proposed quantum effect, known as superradiance, offers a possible natural explanation for the historic detection. It remains a hypothesis rather than proof of the original signal's source, and could help astronomers recognize misleading signals in searches for extraterrestrial technology.",
+    "source": "ScienceAlert",
+    "url": "https://www.sciencealert.com/the-mysterious-wow-signal-may-have-been-a-rare-quantum-phenomenon-in-space",
+    "date": "2026-12-20",
+    "imageAlt": "A radio telescope receiving illustrated waves from a bright neutron star and a hydrogen cloud",
+    "desc": "A radio signal detected by Ohio State University's Big Ear telescope on August 15, 1977, has resisted a definitive explanation for decades. Researchers have now proposed that cold interstellar hydrogen could produce a sudden, powerful radio emission when stimulated by an energetic astrophysical event, such as a flare from a magnetar.",
+    "owned": false,
+    "image": "art/2026-12-22-wow-signal.svg"
+  },
+  {
+    "cat": 5,
     "title": "A Snail With a Punk-Rock Hairdo Has Turned Up in Amber",
     "summary": "A fossil from Myanmar has revealed a surprising member of the snail family that lived during the age of dinosaurs. Its shell bears a remarkable fringe of hairlike structures, giving the tiny animal an unmistakably spiky appearance.\n\nThe newly described species, Archaeospirostoma flinti, takes its name from Keith Flint, the late singer of The Prodigy. The amber enclosing the specimen is roughly 99 million years old. It offers a rare glimpse of how elaborate even miniature animals could be in ancient ecosystems. The fossil's preserved ornamentation makes it an extraordinary find for researchers who study the evolution of land snails.",
     "desc": "A fossil from Myanmar has revealed a surprising member of the snail family that lived during the age of dinosaurs. Its shell bears a remarkable fringe of hairlike structures, giving the tiny animal an unmistakably spiky appearance.",
