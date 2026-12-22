@@ -64,6 +64,7 @@ footer{background:var(--ink);color:var(--paper);padding:30px 4%;gap:20px}
 [aria-pressed=true] svg{fill:currentColor}.src{margin-top:10px}
 #reader{max-width:760px;margin:35px auto 65px;padding:0 12px}#reader h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:20px 0}#reader .body p{font-size:21px;line-height:1.65;margin:20px 0}#reader .credit{border-top:3px double var(--line);padding-top:20px;margin-top:32px}#reader .art{margin:24px 0}#reader a{text-decoration:underline}#reader button{cursor:pointer}
 .editorial-art{aspect-ratio:16/9;overflow:hidden;margin-bottom:10px}.editorial-art svg{display:block;width:100%;height:100%}.rail .editorial-art{max-width:160px}.rail .art{max-width:160px}#reader .editorial-art{margin:24px 0}
+.art.daily{display:block;background:none;width:100%;height:auto;object-fit:cover}
 </style><link rel="stylesheet" href="./illustrations-0.css">
 <link rel="stylesheet" href="./illustrations-1.css">
 <link rel="stylesheet" href="./illustrations-2.css"></head><body>
@@ -101,6 +102,10 @@ let saved=read('ww-stars'),news=read('ww-cache'),editorial=[],page=0,items=[],bu
 $('#today').textContent=new Date().toLocaleDateString('en-US',{dateStyle:'long'});
 $('nav').innerHTML=sections.map((s,i)=>'<button data-page="'+i+'">'+s+'</button>').join('');
 function storyArt(s){
+ const file=s.image;
+ if(typeof file==='string' && /^art\/[a-z0-9-]+\.svg$/.test(file)){
+ return '<img class="art daily" loading="lazy" width="900" height="600" src="./'+file+'" alt="'+esc(s.imageAlt||'')+'">';
+ }
  let n=picks.findIndex(p=>p.url===s.url);
  if(n<0){
  const subjects=[/raccoon/i,/octopus/i,/\bcows?\b/i,/\bbats?\b/i,/shrew|mouse|rodent/i,/worm|fossil/i,/cyclone|hurricane|typhoon|storm/i,/crocodile|alligator|dinosaur/i,/ocean|fish|marine|whale/i,/cheese/i,/zebra/i,/wombat/i];
