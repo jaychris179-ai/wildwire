@@ -1,1 +1,98 @@
-[]
+[
+  {
+    "cat": 5,
+    "title": "A Snail With a Punk-Rock Hairdo Has Turned Up in Amber",
+    "summary": "A fossil from Myanmar has revealed a surprising member of the snail family that lived during the age of dinosaurs. Its shell bears a remarkable fringe of hairlike structures, giving the tiny animal an unmistakably spiky appearance.\n\nThe newly described species, Archaeospirostoma flinti, takes its name from Keith Flint, the late singer of The Prodigy. The amber enclosing the specimen is roughly 99 million years old. It offers a rare glimpse of how elaborate even miniature animals could be in ancient ecosystems. The fossil's preserved ornamentation makes it an extraordinary find for researchers who study the evolution of land snails.",
+    "desc": "A fossil from Myanmar has revealed a surprising member of the snail family that lived during the age of dinosaurs. Its shell bears a remarkable fringe of hairlike structures, giving the tiny animal an unmistakably spiky appearance.",
+    "source": "ScienceAlert",
+    "url": "https://www.sciencealert.com/bizarre-snail-with-a-mohawk-discovered-in-99-million-year-old-amber",
+    "date": "2026-12-21",
+    "owned": false,
+    "image": "art/2026-12-21-amber-snail.svg",
+    "imageAlt": "A spiky-shelled snail enclosed in amber"
+  },
+  {
+    "cat": 5,
+    "title": "The Worm That Throws Away Most of Its Genetic Code",
+    "summary": "For most animals, the vast majority of cells retain a complete set of genetic instructions. A microscopic roundworm named Auanema rhodense takes a dramatically different approach. As its embryo develops, it discards approximately 61 percent of its DNA from most cells.\n\nResearch involving the University of Warwick, Stanford University and the Wellcome Sanger Institute identified two cells that retain the full genome and are believed to give rise to reproductive cells. Scientists are interested in how the animal selects and removes so much genetic material without losing its ability to develop. Understanding the process could eventually help researchers explore new ways of working with large stretches of DNA.",
+    "desc": "For most animals, the vast majority of cells retain a complete set of genetic instructions. A microscopic roundworm named Auanema rhodense takes a dramatically different approach. As its embryo develops, it discards approximately 61 percent of its DNA from most cells.",
+    "source": "ScienceDaily / University of Warwick",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261218015837.htm",
+    "date": "2026-12-21",
+    "owned": false,
+    "image": "art/2026-12-21-dna-worm.svg",
+    "imageAlt": "A microscopic roundworm curling around fragments of a DNA spiral"
+  },
+  {
+    "cat": 2,
+    "title": "Montana's Century-Old River Fish",
+    "summary": "A study of blue suckers from the upper Missouri River has revealed extraordinarily long lives. Researchers examined age records in the fishes' ear structures and found individuals that could live for more than a century. The oldest of the 42 specimens studied was estimated to be 131 years old.\n\nThat finding changes the conservation picture for the native North American fish. Many of the animals examined hatched before major dams were built in the region, and the researchers found signs that younger generations may be failing to replenish the population. A river that still contains old fish can therefore look healthier than its long-term prospects suggest.",
+    "desc": "A study of blue suckers from the upper Missouri River has revealed extraordinarily long lives. Researchers examined age records in the fishes' ear structures and found individuals that could live for more than a century. The oldest of the 42 specimens studied was estimated to be 131 years old.",
+    "source": "ScienceAlert",
+    "url": "https://www.sciencealert.com/scientists-just-discovered-this-fish-is-as-old-as-montana-and-lives-well-over-100-years",
+    "date": "2026-12-20",
+    "owned": false,
+    "image": "art/2026-12-21-century-fish.svg",
+    "imageAlt": "A blue sucker fish swimming through a Montana river"
+  },
+  {
+    "cat": 2,
+    "title": "This Insect Has a Built-In Liquid Catapult",
+    "summary": "The invasive spotted lanternfly feeds on plant sap and must dispose of the excess sugary liquid. For such a small creature, liquid can cling to its body instead of dropping away. Researchers studying the insect with fast cameras discovered an ingenious solution.\n\nAdult lanternflies launch their waste using a flexible appendage that stores energy and springs forward. The mechanism allows tiny droplets to travel away from the insect at remarkable acceleration. Young lanternflies use a simpler motion. A better understanding of the insect's biology may help guide future pest-management research, while the engineering behind the launch could inspire new designs for devices that handle tiny amounts of liquid.",
+    "desc": "The invasive spotted lanternfly feeds on plant sap and must dispose of the excess sugary liquid. For such a small creature, liquid can cling to its body instead of dropping away. Researchers studying the insect with fast cameras discovered an ingenious solution.",
+    "source": "Phys.org / University of Colorado Boulder",
+    "url": "https://phys.org/news/2026-12-lanternfly-sticky-built-catapult.html",
+    "date": "2026-12-20",
+    "owned": false,
+    "image": "art/2026-12-21-lanternfly.svg",
+    "imageAlt": "A spotted lanternfly on a twig flicking a tiny liquid droplet"
+  },
+  {
+    "cat": 4,
+    "title": "The Giant Frog Hiding in Maine's Blueberry Fields",
+    "summary": "One of the stranger landmarks in Washington County, Maine, began its life as a rock left behind by a glacier. Since 2018, residents have maintained a painted frog on the surface of the boulder, giving the natural landscape an unexpected splash of personality.\n\nThe landmark, near Columbia, sits among extensive lowbush blueberry barrens. Other painted rocks are scattered through the surrounding area, including along trails known to local people. Atlas Obscura recently added the frog rock to its collection of unusual places. Much of the surrounding farmland is privately owned, so anyone curious about the peculiar attraction should respect property boundaries.",
+    "desc": "One of the stranger landmarks in Washington County, Maine, began its life as a rock left behind by a glacier. Since 2018, residents have maintained a painted frog on the surface of the boulder, giving the natural landscape an unexpected splash of personality.",
+    "source": "Atlas Obscura",
+    "url": "https://www.atlasobscura.com/places/frog-painted-rock",
+    "date": "2026-12-17",
+    "owned": false,
+    "image": "art/2026-12-21-maine-frog-rock.svg",
+    "imageAlt": "A giant boulder painted like a frog in a Maine blueberry field"
+  },
+  {
+    "cat": 3,
+    "title": "The Orange Crocodiles That Hunt in the Dark",
+    "summary": "Deep inside caves in Gabon, a population of dwarf crocodiles lives in a world shared with bats. Their underground environment contains large quantities of bat droppings, and the animals have developed an unusual orange appearance associated with these conditions.\n\nA recently featured National Geographic recording shows the crocodiles hunting bats in their subterranean habitat. Scientists had previously identified bats and insects among the reptiles' food sources, but capturing their hunting behavior on camera proved challenging. The footage provides a glimpse of a population that has adapted to an exceptionally strange environment. Researchers still have questions about when the animals first began using the cave system.",
+    "desc": "Deep inside caves in Gabon, a population of dwarf crocodiles lives in a world shared with bats. Their underground environment contains large quantities of bat droppings, and the animals have developed an unusual orange appearance associated with these conditions.",
+    "source": "Live Science",
+    "url": "https://www.livescience.com/animals/alligators-crocodiles/watch-worlds-smallest-crocodile-hunt-bats-in-never-before-seen-cave-footage",
+    "date": "2026-12-20",
+    "owned": false,
+    "image": "art/2026-12-21-cave-crocodile.svg",
+    "imageAlt": "An orange dwarf crocodile beneath bats inside a limestone cave"
+  },
+  {
+    "cat": 5,
+    "title": "A 2.6-Million-Year-Old Elephant Tells a Human Story",
+    "summary": "At an archaeological site in northeastern Ethiopia, scientists discovered the remains of an extinct elephant surrounded by hundreds of stone artifacts. The site dates back about 2.6 million years, close to the period when the earliest known members of our genus emerged.\n\nThe tools and animal remains offer clues to the way ancient human relatives obtained food and made use of unusually large resources. Researchers identified evidence that multiple stone cobbles were brought to the location and worked into tools. The discovery provides a rare window into a single ancient event, illuminating the relationship between early technology, diet and social activity.",
+    "desc": "At an archaeological site in northeastern Ethiopia, scientists discovered the remains of an extinct elephant surrounded by hundreds of stone artifacts. The site dates back about 2.6 million years, close to the period when the earliest known members of our genus emerged.",
+    "source": "ScienceAlert",
+    "url": "https://www.sciencealert.com/worlds-oldest-evidence-of-elephant-butchery-found-and-it-dates-back-2-6-million-years",
+    "date": "2026-12-21",
+    "owned": false,
+    "image": "art/2026-12-21-elephant-excavation.svg",
+    "imageAlt": "Archaeologists uncovering elephant bones and stone tools in Ethiopia"
+  },
+  {
+    "cat": 3,
+    "title": "Montréal's Mechanical Animals Come Alive for Christmas",
+    "summary": "A holiday tradition that began in 1947 continues at Montréal’s McCord Stewart Museum, where elaborate antique displays feature handmade animals in motion. The scenes were created by German toy maker Steiff and once enchanted visitors to the windows of the Ogilvy department store.\n\nThe two surviving installations, The Enchanted Village and The Mill in the Forest, are now preserved by the museum. One is displayed indoors, while the other is outside. The seasonal exhibition runs through January 10, 2027. The fanciful creatures offer a glimpse into an era when moving mechanical figures transformed department store windows into miniature theatrical worlds.",
+    "desc": "A holiday tradition that began in 1947 continues at Montréal’s McCord Stewart Museum, where elaborate antique displays feature handmade animals in motion. The scenes were created by German toy maker Steiff and once enchanted visitors to the windows of the Ogilvy department store.",
+    "source": "McCord Stewart Museum",
+    "url": "https://www.musee-mccord-stewart.ca/en/exhibitions/christmas-mechanical-window-displays/",
+    "date": "2026-12-17",
+    "owned": false,
+    "image": "art/2026-12-21-mechanical-christmas.svg",
+    "imageAlt": "Mechanical woodland creatures in an antique Christmas display"
+  }
+]
