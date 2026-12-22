@@ -94,7 +94,7 @@ const picks=[
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function read(k){try{let a=JSON.parse(localStorage.getItem(k));if(Array.isArray(a))return a.filter(s=>s&&/^https?:\/\//i.test(s.url)&&s.title)}catch{}return []}
 function write(k,a){try{localStorage.setItem(k,JSON.stringify(a))}catch{}}
-let saved=read('ww-stars'),news=read('ww-cache'),page=0,items=[],busy=false;
+let saved=read('ww-stars'),news=read('ww-cache'),editorial=[],page=0,items=[],busy=false;
 $('#today').textContent=new Date().toLocaleDateString('en-US',{dateStyle:'long'});
 $('nav').innerHTML=sections.map((s,i)=>'<button data-page="'+i+'">'+s+'</button>').join('');
 function card(s,n){
@@ -112,7 +112,7 @@ function render(){
  $('#saved').setAttribute('aria-pressed',page===7);
  $('.grid').style.display=home?'':'none';
  $('#bottom').className=home?'more':'';
- let all=[...new Map([...news,...picks].map(s=>[s.url,s])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+ let all=[...new Map([...news,...picks,...editorial].map(s=>[s.url,s])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
  let list=page===7?saved:page===6?picks:page<2?all:all.filter(s=>s.cat===page);
  if(home){
  $('.lead').innerHTML=card(picks[0]);$('.side').innerHTML=card(picks[1])+card(picks[2]);
@@ -129,8 +129,8 @@ $('#saved').onclick=()=>go(page===7?0:7);
 function openStory(s){
  activeStory=s;$('.grid').style.display='none';$('#bottom').hidden=true;$('#reader').hidden=false;
  const owned=s.owned===true&&typeof s.body==='string'&&s.body.trim();
- const body=owned?s.body:(s.desc||'');
- $('#reader').innerHTML='<button id="backstory">← Back to stories</button><div class="k" style="margin-top:24px">'+esc(sections[s.cat]||'News')+'</div><h1>'+esc(s.title)+'</h1><div class="src">'+esc(s.source)+(s.date?' · '+esc(s.date):'')+'</div>'+(Number.isInteger(s.art)?'<div class="art a'+s.art+'"></div>':'')+'<div class="body"><div class="k" style="margin-top:24px">'+(owned?'Original article':'Story brief')+'</div>'+(body?body.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p>A headline is currently available for this story. A verified summary has not yet been published.</p>')+'</div><div class="credit"><div class="k">Source</div><p>'+esc(s.source)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Read original story ↗</a></div>';
+ const body=owned?s.body:(s.summary||s.desc||'');
+ $('#reader').innerHTML='<button id="backstory">← Back to stories</button><div class="k" style="margin-top:24px">'+esc(sections[s.cat]||'News')+'</div><h1>'+esc(s.title)+'</h1><div class="src">'+esc(s.source)+(s.date?' · '+esc(s.date):'')+'</div>'+(Number.isInteger(s.art)?'<div class="art a'+s.art+'"></div>':'')+'<div class="body"><div class="k" style="margin-top:24px">'+(owned?'Original article':s.summary?'WILDWIRE summary':'Story brief')+'</div>'+(body?body.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p>A headline is currently available for this story. A verified summary has not yet been published.</p>')+'</div><div class="credit"><div class="k">Source</div><p>'+esc(s.source)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Read original story ↗</a></div>';
  $('#backstory').onclick=()=>go(page);window.scrollTo(0,0)
 }
 $('main').onclick=e=>{let a=e.target.closest('[data-story]');if(a){e.preventDefault();openStory(items[+a.dataset.story]);return}let b=e.target.closest('[data-id]');if(!b)return;let s=items[b.dataset.id];saved=saved.some(x=>x.url===s.url)?saved.filter(x=>x.url!==s.url):[s,...saved];write('ww-stars',saved);render()};
@@ -156,5 +156,6 @@ async function refresh(){
  $('#state').textContent=results.length?'Feeds checked at '+new Date().toLocaleTimeString()+' · Updates every 10 minutes':news.length?'Feeds unavailable. Showing cached headlines and editorial picks.':'Feeds unavailable. Showing editorial picks.'
  }finally{busy=false;$('#refresh').disabled=false}
 }
-$('#refresh').onclick=refresh;render();refresh();setInterval(refresh,600000)
+async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;editorial=a.filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,desc:s.summary||s.desc||'',art:null}));render()}catch{}}
+$('#refresh').onclick=()=>{refresh();loadEditorial()};render();loadEditorial();refresh();setInterval(()=>{refresh();loadEditorial()},600000)
 </script></body></html>
