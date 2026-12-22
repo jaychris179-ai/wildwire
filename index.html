@@ -102,23 +102,19 @@ let saved=read('ww-stars'),news=read('ww-cache'),editorial=[],page=0,items=[],bu
 $('#today').textContent=new Date().toLocaleDateString('en-US',{dateStyle:'long'});
 $('nav').innerHTML=sections.map((s,i)=>'<button data-page="'+i+'">'+s+'</button>').join('');
 function storyArt(s){
- const file=s.image;
+ const file=s.image||editorial.find(a=>a.url===s.url)?.image;
  if(typeof file==='string' && /^art\/[a-z0-9-]+\.svg$/.test(file)){
  return '<img class="art daily" loading="lazy" width="900" height="600" src="./'+file+'" alt="'+esc(s.imageAlt||'')+'">';
  }
  let n=picks.findIndex(p=>p.url===s.url);
- if(n<0){
- const subjects=[/raccoon/i,/octopus/i,/\bcows?\b/i,/\bbats?\b/i,/shrew|mouse|rodent/i,/worm|fossil/i,/cyclone|hurricane|typhoon|storm/i,/crocodile|alligator|dinosaur/i,/ocean|fish|marine|whale/i,/cheese/i,/zebra/i,/wombat/i];
- n=subjects.findIndex(re=>re.test(s.title));
- if(n<0)n=({2:12,3:13,4:15,5:14})[s.cat]||12;
- }
+ if(n<0)return '';
  if(n<4)return '<div class="art a'+n+'"></div>';
  return '<div class="art sheet'+(Math.floor(n/4)-1)+'" style="--x:'+(n%2?99:1)+'%;--y:'+(n%4>=2?99:1)+'%"></div>';
 }
 function card(s,n){
- const on=saved.some(x=>x.url===s.url),idx=items.push(s)-1,small=n>0;
- return '<article>'+(small?'<span class="num">'+n+'.</span>':'')+'<a aria-label="'+esc(s.title)+'" href="#story-'+idx+'" data-story="'+idx+'">'+storyArt(s)+'</a>'+
- '<div class="row label"><span class="k">'+(page===0&&s===picks[0]?'The Cover Story':esc(sections[s.cat]))+'</span><button aria-label="'+(on?'Remove bookmark':'Save story')+'" aria-pressed="'+on+'" data-id="'+idx+'">'+book+'</button></div>'+
+ const on=saved.some(x=>x.url===s.url),idx=items.push(s)-1,small=n>0,picture=storyArt(s);
+ return '<article>'+(small?'<span class="num">'+n+'.</span>':'')+(picture?'<a aria-label="'+esc(s.title)+'" href="#story-'+idx+'" data-story="'+idx+'">'+picture+'</a>':'')+
+ '<div class="row label"><span class="k">'+(page===0&&idx===0?'The Cover Story':esc(sections[s.cat]))+'</span><button aria-label="'+(on?'Remove bookmark':'Save story')+'" aria-pressed="'+on+'" data-id="'+idx+'">'+book+'</button></div>'+
  '<a href="#story-'+idx+'" data-story="'+idx+'">'+(small?'<h3>'+esc(s.title)+'</h3>':'<h2>'+esc(s.title)+'</h2>')+'</a>'+(!small&&s.desc?'<p>'+esc(s.desc)+'</p>':'')+
  '<div class="src">'+esc(s.source)+(s.date?' <time> · '+esc(s.date)+'</time>':'')+'</div></article>'
 }
@@ -133,10 +129,11 @@ function render(){
  let all=[...new Map([...news,...picks,...editorial].map(s=>[s.url,s])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
  let list=page===7?saved:page===6?picks:page<2?all:all.filter(s=>s.cat===page);
  if(home){
- $('.lead').innerHTML=card(picks[0]);$('.side').innerHTML=card(picks[1])+card(picks[2]);
- const pool=all.filter(s=>s.art==null);
- $('#wire').innerHTML=pool.slice(0,5).map((s,i)=>card(s,i+1)).join('');
- list=[picks[3],...pool.slice(5)]
+ const featured=editorial.filter(s=>s.image).slice().sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+ const front=[...new Map([...featured,...picks,...all].map(s=>[s.url,s])).values()];
+ $('.lead').innerHTML=card(front[0]);$('.side').innerHTML=card(front[1])+card(front[2]);
+ $('#wire').innerHTML=front.slice(3,8).map((s,i)=>card(s,i+1)).join('');
+ list=front.slice(8)
  }
  $('#title').textContent=home?'More Stories':page===7?'Saved Stories':q&&page===0?'Search Results':sections[page];
  $('.list').innerHTML=list.filter(s=>(s.title+' '+s.source+' '+(s.desc||'')).toLowerCase().includes(q)).map(s=>card(s)).join('')||'<p>'+(page===7&&!q?'Use the bookmark beside a story to save it here.':'No matches. Try another search or section.')+'</p>';
