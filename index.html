@@ -63,6 +63,7 @@ footer{background:var(--ink);color:var(--paper);padding:30px 4%;gap:20px}
 @media(max-width:720px){.top{height:90px}.logo{width:54vw}.logo i{font-size:13px}.date span{display:none}.util{gap:12px}.util button+button{padding:0;border:0}nav{overflow:auto;justify-content:start;font-size:16px;height:43px}.grid,.list{display:flex;flex-direction:column;gap:24px}.lead{border:0;padding:0}.side,.rail{border-top:1px solid;padding-top:22px}.rail{order:1}.side{order:2}main.wrap{margin-top:18px}.lead .label{margin-top:12px}footer{flex-wrap:wrap}}
 [aria-pressed=true] svg{fill:currentColor}.src{margin-top:10px}
 #reader{max-width:760px;margin:35px auto 65px;padding:0 12px}#reader h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:20px 0}#reader .body p{font-size:21px;line-height:1.65;margin:20px 0}#reader .credit{border-top:3px double var(--line);padding-top:20px;margin-top:32px}#reader .art{margin:24px 0}#reader a{text-decoration:underline}#reader button{cursor:pointer}
+.editorial-art{aspect-ratio:16/9;overflow:hidden;margin-bottom:10px}.editorial-art svg{display:block;width:100%;height:100%}.rail .editorial-art{max-width:160px}.rail .art{max-width:160px}#reader .editorial-art{margin:24px 0}
 </style></head><body>
 <header><div class="wrap"><div class="top">
 <div class="date"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="14" cy="14" r="12"/><ellipse cx="14" cy="14" rx="6" ry="12"/><path d="M2 14h24M4 7Q14 12 24 7M4 21Q14 16 24 21"/></svg><span id="today"></span></div>
@@ -97,9 +98,17 @@ function write(k,a){try{localStorage.setItem(k,JSON.stringify(a))}catch{}}
 let saved=read('ww-stars'),news=read('ww-cache'),editorial=[],page=0,items=[],busy=false;
 $('#today').textContent=new Date().toLocaleDateString('en-US',{dateStyle:'long'});
 $('nav').innerHTML=sections.map((s,i)=>'<button data-page="'+i+'">'+s+'</button>').join('');
+function storyArt(s){
+ if(Number.isInteger(s.art))return '<div class="art a'+s.art+'"></div>';
+ const t=s.title.toLowerCase(), h=[...t].reduce((a,b)=>(Math.imul(a,31)+b.charCodeAt(0))>>>0,0);
+ const motifs=[ '<circle cx="160" cy="92" r="55"/><ellipse cx="160" cy="92" rx="25" ry="55"/><path d="M105 92h110M115 65q45 25 90 0M115 119q45 -25 90 0"/>','<path d="M65 145L125 48l45 65 28-42 60 74Z"/><circle cx="237" cy="45" r="19"/>','<path d="M160 35v115M110 60q100 0 100 65M210 60q-100 0-100 65"/><circle cx="160" cy="90" r="48"/>','<path d="M160 28q-72 60 0 126 72-66 0-126ZM160 40v120M160 85l-32-22M160 110l35-28"/>'];
+ const m=/storm|cyclone|weather|mountain|ocean/.test(t)?1:/science|space|discover|research/.test(t)?2:/animal|zebra|shrew|wombat|cow|plant/.test(t)?3:0;
+ const colors=['#d9b68a','#a9c1b4','#e4c9a2','#c7b8a2'];
+ return '<div class="editorial-art" role="img" aria-label="Decorative editorial illustration"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grain'+h+'" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#173e38" opacity=".15"/></pattern></defs><rect width="320" height="180" fill="'+colors[h%4]+'"/><rect width="320" height="180" fill="url(#grain'+h+')"/><circle cx="160" cy="90" r="74" fill="#f5ead2" stroke="#a8442e" stroke-width="2"/><g fill="none" stroke="#173e38" stroke-width="3" stroke-linejoin="round">'+motifs[m]+'</g><path d="M15 15h40M15 15v40M305 165h-40M305 165v-40" stroke="#a8442e" stroke-width="2"/></svg></div>';
+}
 function card(s,n){
  const on=saved.some(x=>x.url===s.url),idx=items.push(s)-1,small=n>0;
- return '<article>'+(small?'<span class="num">'+n+'.</span>':Number.isInteger(s.art)?'<a aria-label="'+esc(s.title)+'" href="#story-'+idx+'" data-story="'+idx+'"><div class="art a'+Number(s.art)+'"></div></a>':'')+
+ return '<article>'+(small?'<span class="num">'+n+'.</span>':'')+'<a aria-label="'+esc(s.title)+'" href="#story-'+idx+'" data-story="'+idx+'">'+storyArt(s)+'</a>'+
  '<div class="row label"><span class="k">'+(page===0&&s===picks[0]?'The Cover Story':esc(sections[s.cat]))+'</span><button aria-label="'+(on?'Remove bookmark':'Save story')+'" aria-pressed="'+on+'" data-id="'+idx+'">'+book+'</button></div>'+
  '<a href="#story-'+idx+'" data-story="'+idx+'">'+(small?'<h3>'+esc(s.title)+'</h3>':'<h2>'+esc(s.title)+'</h2>')+'</a>'+(!small&&s.desc?'<p>'+esc(s.desc)+'</p>':'')+
  '<div class="src">'+esc(s.source)+(s.date?' <time> · '+esc(s.date)+'</time>':'')+'</div></article>'
@@ -130,7 +139,7 @@ function openStory(s){
  activeStory=s;$('.grid').style.display='none';$('#bottom').hidden=true;$('#reader').hidden=false;
  const owned=s.owned===true&&typeof s.body==='string'&&s.body.trim();
  const body=owned?s.body:(s.summary||s.desc||'');
- $('#reader').innerHTML='<button id="backstory">← Back to stories</button><div class="k" style="margin-top:24px">'+esc(sections[s.cat]||'News')+'</div><h1>'+esc(s.title)+'</h1><div class="src">'+esc(s.source)+(s.date?' · '+esc(s.date):'')+'</div>'+(Number.isInteger(s.art)?'<div class="art a'+s.art+'"></div>':'')+'<div class="body"><div class="k" style="margin-top:24px">'+(owned?'Original article':s.summary?'WILDWIRE summary':'Story brief')+'</div>'+(body?body.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p>A headline is currently available for this story. A verified summary has not yet been published.</p>')+'</div><div class="credit"><div class="k">Source</div><p>'+esc(s.source)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Read original story ↗</a></div>';
+ $('#reader').innerHTML='<button id="backstory">← Back to stories</button><div class="k" style="margin-top:24px">'+esc(sections[s.cat]||'News')+'</div><h1>'+esc(s.title)+'</h1><div class="src">'+esc(s.source)+(s.date?' · '+esc(s.date):'')+'</div>'+storyArt(s)+'<div class="body"><div class="k" style="margin-top:24px">'+(owned?'Original article':s.summary?'WILDWIRE summary':'Story brief')+'</div>'+(body?body.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p>A headline is currently available for this story. A verified summary has not yet been published.</p>')+'</div><div class="credit"><div class="k">Source</div><p>'+esc(s.source)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Read original story ↗</a></div>';
  $('#backstory').onclick=()=>go(page);window.scrollTo(0,0)
 }
 $('main').onclick=e=>{let a=e.target.closest('[data-story]');if(a){e.preventDefault();openStory(items[+a.dataset.story]);return}let b=e.target.closest('[data-id]');if(!b)return;let s=items[b.dataset.id];saved=saved.some(x=>x.url===s.url)?saved.filter(x=>x.url!==s.url):[s,...saved];write('ww-stars',saved);render()};
