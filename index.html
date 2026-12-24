@@ -200,7 +200,7 @@ async function refresh(){
  $('#state').textContent=results.length?'Feeds checked at '+new Date().toLocaleTimeString()+' · Updates every 10 minutes':news.length?'Feeds unavailable. Showing cached headlines and editorial picks.':'Feeds unavailable. Showing editorial picks.'
  }finally{busy=false;$('#refresh').disabled=false}
 }
-async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;editorial=a.filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,desc:s.summary||s.desc||'',art:null}));render()}catch{}}
+async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;let generated=[];try{const g=await fetch('/api/editorial');if(g.ok){const j=await g.json();if(Array.isArray(j))generated=j}}catch{}editorial=[...new Map([...generated,...a].map(x=>[x.url,x])).values()].filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,desc:s.summary||s.desc||'',art:null}));render()}catch{}}
 $('#refresh').onclick=()=>{refresh();loadEditorial()};render();loadEditorial();refresh();setInterval(()=>{refresh();loadEditorial()},600000)
 
 const wwAll=()=>[...new Map([...picks.filter(s=>s.summary||s.desc),...editorial.filter(s=>s.summary||s.owned&&s.body)].map(x=>[x.url,x])).values()];
