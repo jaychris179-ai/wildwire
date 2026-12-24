@@ -153,15 +153,17 @@ $('#search').onclick=()=>{if(!$('#find').hidden)return go(page);$('#find').hidde
 $('input').oninput=render;$('#close').onclick=()=>go(page);document.onkeydown=e=>{if(e.key==='Escape')go(page)};
 const feeds=['"Florida man" OR "bizarre arrest"','"bizarre incident" OR "unusual festival"','"odd news" OR "escaped animal"','"strange discovery" OR "rare species"'];
 async function getFeed(q,i){
- const rss='https://news.google.com/rss/search?q='+encodeURIComponent('('+q+') when:14d')+'&hl=en-US&gl=US&ceid=US:en';
- const res=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss),{signal:AbortSignal.timeout(8000)});
- if(!res.ok)return [];
- return (await res.json()).items.flatMap(it=>{
- let ms=Date.parse(it.pubDate.replace(' ','T').replace(/(T\d+:\d+:\d+)$/,'$1Z'));
- if(!/^https:\/\/news\.google\.com\//.test(it.link)||!it.title||!(ms>Date.now()-15*86400000&&ms<=Date.now()))return [];
- let parts=it.title.split(' - '),source=parts.length>1?parts.pop():'Google News';
- return [{cat:i+2,title:parts.join(' - '),source,url:it.link,date:new Date(ms).toLocaleDateString('en-US',{dateStyle:'medium'}),ms}]
- })
+ const res=await fetch('/api/rss?feed='+i,{signal:AbortSignal.timeout(15000)});
+ if(!res.ok)throw Error('Feed unavailable');
+ const xml=new DOMParser().parseFromString(await res.text(),'application/xml');
+ if(xml.querySelector('parsererror'))throw Error('Invalid RSS');
+ return Array.from(xml.querySelectorAll('item')).flatMap(it=>{
+ const get=k=>it.querySelector(k)?.textContent?.trim()||'';
+ const ms=Date.parse(get('pubDate')),url=get('link'),raw=get('title'),source=get('source')||'Google News';
+ if(!/^https:\/\/news\.google\.com\//.test(url)||!raw||!Number.isFinite(ms)||ms<Date.now()-15*86400000||ms>Date.now()+300000)return [];
+ const suffix=' - '+source,title=raw.endsWith(suffix)?raw.slice(0,-suffix.length):raw;
+ return [{cat:i+2,title,source,url,date:new Date(ms).toISOString().slice(0,10),ms}];
+ });
 }
 async function refresh(){
  if(busy)return;busy=true;$('#refresh').disabled=true;$('#state').textContent='Checking news feeds…';
