@@ -151,12 +151,12 @@ function render(){
  $('#saved').setAttribute('aria-pressed',page===7);
  $('.grid').style.display=home?'':'none';
  $('#bottom').className=home?'more':'';
- let all=[...new Map([...news,...picks,...editorial].map(s=>[s.url,s])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
- let list=page===7?saved:page===6?picks:page<2?all:all.filter(s=>s.cat===page);
+ let all=[...new Map([...picks.filter(s=>s.summary||s.desc),...editorial.filter(s=>s.summary||s.owned&&s.body)].map(s=>[s.url,s])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+ let list=page===7?saved.filter(s=>s.summary||s.desc||s.owned&&s.body):page===6?picks.filter(s=>s.summary||s.desc):page<2?all:all.filter(s=>s.cat===page);
  if(home){
- const featured=editorial.filter(s=>s.image).slice().sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
- const front=[...new Map([...featured,...picks,...all].map(s=>[s.url,s])).values()];
- $('.lead').innerHTML=card(front[0]);$('.side').innerHTML=card(front[1])+card(front[2]);
+ const featured=editorial.filter(s=>s.image&&(s.summary||s.owned&&s.body)).slice().sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+ const front=[...new Map([...featured,...all].map(s=>[s.url,s])).values()];
+ $('.lead').innerHTML=front[0]?card(front[0]):'<p>Loading editorial stories…</p>';$('.side').innerHTML=front.slice(1,3).map(s=>card(s)).join('');
  $('#wire').innerHTML=front.slice(3,8).map((s,i)=>card(s,i+1)).join('');
  list=front.slice(8)
  }
@@ -203,7 +203,7 @@ async function refresh(){
 async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;editorial=a.filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,desc:s.summary||s.desc||'',art:null}));render()}catch{}}
 $('#refresh').onclick=()=>{refresh();loadEditorial()};render();loadEditorial();refresh();setInterval(()=>{refresh();loadEditorial()},600000)
 
-const wwAll=()=>[...new Map([...news,...picks,...editorial].map(x=>[x.url,x])).values()];
+const wwAll=()=>[...new Map([...picks.filter(s=>s.summary||s.desc),...editorial.filter(s=>s.summary||s.owned&&s.body)].map(x=>[x.url,x])).values()];
 const wwRead=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}};
 const wwSave=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const wwText=s=>[s.title,s.summary,s.desc].join(' ');
@@ -211,7 +211,7 @@ const wwRegions=[['North America',/\b(US|U\.S\.|America|Florida|Idaho|Tennessee|
 const wwFeatures=['The Daily Weird','World Weirdness Map','Strange But True','The Florida Files','This Day in Weird History','The Unexplained','Weirdness Meter','Trending Now','Breaking News','Surprise Me','Submit a Story','Daily Newsletter'];
 $('#ww-links').innerHTML=wwFeatures.map((x,i)=>'<button data-feature="'+i+'">'+esc(x)+'</button>').join('');
 let wwTick=0,wwCurrent=null;
-function wwTicker(){const a=news.length?news:editorial;if(!a.length)return;wwCurrent=a[wwTick++%a.length];$('#ww-headline').textContent=wwCurrent.title}
+function wwTicker(){const a=editorial.filter(s=>s.summary||s.owned&&s.body);if(!a.length)return;wwCurrent=a[wwTick++%a.length];$('#ww-headline').textContent=wwCurrent.title}
 $('#ww-headline').onclick=()=>{if(wwCurrent)openStory(wwCurrent)};
 setInterval(wwTicker,8000);setTimeout(wwTicker,1500);
 const wwPanel=$('#ww-panel');
@@ -226,7 +226,7 @@ if(i===4){const d=new Date();a=all.filter(s=>{const t=new Date(s.date);return t.
 if(i===5){a=all.filter(s=>/mystery|unexplained|mysterious|unknown|wow! signal|unidentified/i.test(wwText(s)));body='<p>Reported mysteries and discoveries; headlines are not proof of extraordinary claims.</p>'}
 if(i===6){a=latest;body='<p>Open an article to rate its weirdness from 1 to 10. Ratings are saved on this device.</p>'}
 if(i===7){const v=wwRead('ww-views');a=all.filter(s=>v[s.url]).sort((a,b)=>v[b.url]-v[a.url]);body='<p>Most read on this device. Site-wide rankings require shared storage.</p>'}
-if(i===8)a=news;
+if(i===8)a=latest;
 if(i===9){if(all.length)openStory(all[Math.floor(Math.random()*all.length)]);wwPanel.hidden=true;return}
 if(i===10)body='<p>Prepare a news tip with a source link. Online submission is not connected yet; copy your tip to share with the editor.</p><form id="ww-tip"><input name="title" placeholder="Story headline" required><input name="url" type="url" placeholder="Source URL" required><textarea name="details" placeholder="Why is it unusual?" required></textarea><button type="submit">Copy story tip</button><p role="status" id="ww-form-status"></p></form>';
 if(i===11)body='<p>Read the latest editorial digest in your browser. Email subscriptions are not yet connected.</p><button id="ww-digest">Read today’s digest</button>';
