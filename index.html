@@ -153,25 +153,27 @@ function openStory(s){
 $('main').onclick=e=>{let a=e.target.closest('[data-story]');if(a){e.preventDefault();openStory(items[+a.dataset.story]);return}let b=e.target.closest('[data-id]');if(!b)return;let s=items[b.dataset.id];saved=saved.some(x=>x.url===s.url)?saved.filter(x=>x.url!==s.url):[s,...saved];write('ww-stars',saved);render()};
 $('#search').onclick=()=>{if(!$('#find').hidden)return go(page);$('#find').hidden=false;$('input').focus()};
 $('input').oninput=render;$('#close').onclick=()=>go(page);document.onkeydown=e=>{if(e.key==='Escape')go(page)};
-const feeds=['"Florida man" OR "bizarre arrest"','"bizarre incident" OR "unusual festival"','"odd news" OR "escaped animal"','"strange discovery" OR "rare species"'];
+const feeds=['Google US','Google World','Google Odd','Google Science','NASA','NASA Science','NASA JPL','Smithsonian','ScienceDaily'];
 async function getFeed(q,i){
  const res=await fetch('/api/rss?feed='+i,{signal:AbortSignal.timeout(15000)});
  if(!res.ok)throw Error('Feed unavailable');
  const xml=new DOMParser().parseFromString(await res.text(),'application/xml');
  if(xml.querySelector('parsererror'))throw Error('Invalid RSS');
- return Array.from(xml.querySelectorAll('item')).flatMap(it=>{
+ return Array.from(xml.querySelectorAll('item, entry')).flatMap(it=>{
  const get=k=>it.querySelector(k)?.textContent?.trim()||'';
- const ms=Date.parse(get('pubDate')),url=get('link'),raw=get('title'),source=get('source')||'Google News';
- if(!/^https:\/\/news\.google\.com\//.test(url)||!raw||!Number.isFinite(ms)||ms<Date.now()-15*86400000||ms>Date.now()+300000)return [];
+ const ms=Date.parse(get('pubDate')||get('published')||get('updated')),url=get('link')||it.querySelector('link[rel="alternate"],link[href]')?.getAttribute('href'),raw=get('title'),source=i<4?(get('source')||'Google News'):q;
+ if(!/^https:\/\//i.test(url||'')||!raw||!Number.isFinite(ms)||ms<Date.now()-15*86400000||ms>Date.now()+300000)return [];
  const suffix=' - '+source,title=raw.endsWith(suffix)?raw.slice(0,-suffix.length):raw;
- return [{cat:i+2,title,source,url,date:new Date(ms).toISOString().slice(0,10),ms}];
+ const plain=x=>new DOMParser().parseFromString(x,'text/html').body.textContent.trim();
+ const desc=i===8?plain(get('description')).slice(0,1500):'';
+ return [{cat:i<4?i+2:5,title,source,url,date:new Date(ms).toISOString().slice(0,10),ms,desc}];
  });
 }
 async function refresh(){
  if(busy)return;busy=true;$('#refresh').disabled=true;$('#state').textContent='Checking news feeds…';
  try{
  let results=(await Promise.allSettled(feeds.map(getFeed))).flatMap(r=>r.value||[]);
- if(results.length){news=[...new Map([...results,...news].filter(s=>s.ms>Date.now()-15*86400000).map(s=>[s.title.toLowerCase(),s])).values()].sort((a,b)=>b.ms-a.ms).slice(0,48);write('ww-cache',news);render()}
+ if(results.length){news=[...new Map([...results,...news].filter(s=>s.ms>Date.now()-15*86400000).map(s=>[s.title.toLowerCase(),s])).values()].sort((a,b)=>b.ms-a.ms).slice(0,120);write('ww-cache',news);render()}
  $('#state').textContent=results.length?'Feeds checked at '+new Date().toLocaleTimeString()+' · Updates every 10 minutes':news.length?'Feeds unavailable. Showing cached headlines and editorial picks.':'Feeds unavailable. Showing editorial picks.'
  }finally{busy=false;$('#refresh').disabled=false}
 }
@@ -191,13 +193,13 @@ $('#ww-headline').onclick=()=>{if(wwCurrent)openStory(wwCurrent)};
 setInterval(wwTicker,8000);setTimeout(wwTicker,1500);
 const wwPanel=$('#ww-panel');
 function wwList(a){return a.length?a.slice(0,20).map((x,i)=>'<p><button data-ww-story="'+i+'">'+esc(x.title)+'</button> <span class="ww-note">'+esc(x.source)+'</span></p>').join(''):'<p>No matching stories yet. Check back as the wire updates.</p>'}
-let wwResults=[];
-function wwShow(i,region){wwPanel.hidden=false;const all=wwAll(), verified=editorial.filter(x=>x.summary||x.owned), latest=verified.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));let body='',a=[];
+let wwResults=[],wwHistoryRequest=0;
+function wwShow(i,region){const request=++wwHistoryRequest;wwPanel.hidden=false;const all=wwAll(), verified=editorial.filter(x=>x.summary||x.owned), latest=verified.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));let body='',a=[];
 if(i===0)a=latest.slice(0,1);
 if(i===1){body='<p>Explore stories by named locations. Locations are inferred from article text, not precise incident coordinates.</p><div class="ww-map"><svg viewBox="0 0 700 290" aria-label="Schematic world map"><g fill="#a9b5a0" stroke="#65796d"><path d="M35 48L120 25 225 52 205 115 155 142 105 115 60 85Z"/><path d="M185 140L270 157 255 220 220 272 190 215Z"/><path d="M310 50L390 32 445 55 425 105 355 110Z"/><path d="M330 115L425 120 445 170 390 245 350 200Z"/><path d="M420 40L630 35 665 95 590 150 515 125 470 100Z"/><path d="M545 195L635 185 665 240 580 255Z"/></g>'+wwRegions.map(([n,re,x,y],j)=>'<g data-region="'+j+'" tabindex="0" role="button" aria-label="'+n+'"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#ba391e"/><text x="'+x+'" y="'+(y+4)+'" fill="white" text-anchor="middle" font-size="11">'+all.filter(s=>re.test(wwText(s))).length+'</text></g>').join('')+'</svg></div><div class="ww-region">'+wwRegions.map(([n],j)=>'<button data-region="'+j+'">'+n+'</button>').join('')+'</div>';if(region!=null){body+='<h3>'+wwRegions[region][0]+'</h3>';a=all.filter(s=>wwRegions[region][1].test(wwText(s)))}}
 if(i===2)a=latest;
 if(i===3)a=all.filter(s=>/\bFlorida\b/i.test(wwText(s)));
-if(i===4){const d=new Date();a=all.filter(s=>{const t=new Date(s.date);return t.getMonth()===d.getMonth()&&t.getDate()===d.getDate()&&t.getFullYear()<d.getFullYear()});body='<p>From the archive for this calendar date. No invented anniversaries.</p>'}
+if(i===4){const d=new Date();a=all.filter(s=>{const t=new Date(s.date);return t.getMonth()===d.getMonth()&&t.getDate()===d.getDate()&&t.getFullYear()<d.getFullYear()});body='<p>Historical events from Wikipedia, with unusual events prioritized when available.</p><label>Choose a date <input id="ww-history-date" type="date" value="'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'"></label><div id="ww-history-results" role="status">Loading archive…</div>'}
 if(i===5){a=all.filter(s=>/mystery|unexplained|mysterious|unknown|wow! signal|unidentified/i.test(wwText(s)));body='<p>Reported mysteries and discoveries; headlines are not proof of extraordinary claims.</p>'}
 if(i===6){a=latest;body='<p>Open an article to rate its weirdness from 1 to 10. Ratings are saved on this device.</p>'}
 if(i===7){const v=wwRead('ww-views');a=all.filter(s=>v[s.url]).sort((a,b)=>v[b.url]-v[a.url]);body='<p>Most read on this device. Site-wide rankings require shared storage.</p>'}
@@ -207,9 +209,19 @@ if(i===10)body='<p>Prepare a news tip with a source link. Online submission is n
 if(i===11)body='<p>Read the latest editorial digest in your browser. Email subscriptions are not yet connected.</p><button id="ww-digest">Read today’s digest</button>';
 wwResults=a;wwPanel.innerHTML='<div class="row"><h2>'+wwFeatures[i]+'</h2><button id="ww-dismiss" aria-label="Close section">×</button></div>'+body+((i<9&&i!==1||i===1&&region!=null)?wwList(a):'');
 }
-$('#ww-links').onclick=e=>{const b=e.target.closest('[data-feature]');if(b)wwShow(+b.dataset.feature)};
+async function wwLoadHistory(){
+ const input=$('#ww-history-date'),target=$('#ww-history-results');if(!input||!target)return;
+ const token=++wwHistoryRequest;const day=input.value.slice(5).replace('-','/');target.textContent='Loading archive…';
+ try{const r=await fetch('/api/history?day='+encodeURIComponent(day));if(!r.ok)throw Error();const j=await r.json();if(token!==wwHistoryRequest||!target.isConnected)return;
+ const events=j.events.slice().sort((a,b)=>Number(/unusual|first|disaster|animal|myster|explosion|discov|record|meteor/i.test(b.text))-Number(/unusual|first|disaster|animal|myster|explosion|discov|record|meteor/i.test(a.text)));
+ wwResults=events.filter(e=>e.pages?.[0]?.content_urls?.desktop?.page).slice(0,35).map(e=>({cat:4,title:e.year+' — '+e.text,summary:e.pages[0].extract||e.text,source:'Wikipedia contributors (CC BY-SA 4.0)',url:e.pages[0].content_urls.desktop.page,date:String(e.year),license:'https://creativecommons.org/licenses/by-sa/4.0/'}));
+ target.innerHTML=wwList(wwResults)+'<p class="ww-note">Text from Wikipedia contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Linked article histories identify contributors.</p>';
+ }catch{if(token===wwHistoryRequest)target.textContent='Archive unavailable; try another date or check back later.'}
+}
+wwPanel.addEventListener('change',e=>{if(e.target.id==='ww-history-date')wwLoadHistory()});
+$('#ww-links').onclick=e=>{const b=e.target.closest('[data-feature]');if(b){wwShow(+b.dataset.feature);if(+b.dataset.feature===4)wwLoadHistory()}};
 wwPanel.onclick=e=>{const t=e.target.closest('[data-ww-story],[data-region],#ww-dismiss,#ww-digest');if(!t)return;if(t.id==='ww-dismiss')wwPanel.hidden=true;else if(t.id==='ww-digest'){wwResults=editorial.slice(0,10);wwPanel.innerHTML='<h2>Daily editorial digest</h2>'+wwList(wwResults)}else if(t.dataset.region!=null)wwShow(1,+t.dataset.region);else if(t.dataset.wwStory!=null){wwPanel.hidden=true;openStory(wwResults[+t.dataset.wwStory])}};
 wwPanel.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.region!=null){e.preventDefault();wwShow(1,+e.target.dataset.region)}};
 wwPanel.onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await navigator.clipboard.writeText([f.get('title'),f.get('url'),f.get('details')].join('\n'));$('#ww-form-status').textContent='Copied. No tip has been sent.'}catch{$('#ww-form-status').textContent='Clipboard unavailable. Copy the fields manually.'}};
-const wwOpen=openStory;openStory=function(s){wwPanel.hidden=true;const v=wwRead('ww-views');v[s.url]=(v[s.url]||0)+1;wwSave('ww-views',v);wwOpen(s);const ratings=wwRead('ww-ratings');const div=document.createElement('div');div.className='ww-rating';div.innerHTML='<h3>Weirdness Meter</h3><p id="ww-score">'+(ratings[s.url]?'Your rating: '+ratings[s.url]+'/10':'How weird is this story?')+'</p>'+Array.from({length:10},(_,i)=>'<button aria-label="Rate '+(i+1)+' out of 10" aria-pressed="'+(ratings[s.url]===i+1)+'" data-score="'+(i+1)+'">'+(i+1)+'</button>').join('');div.onclick=e=>{const b=e.target.closest('[data-score]');if(!b)return;ratings[s.url]=+b.dataset.score;wwSave('ww-ratings',ratings);div.querySelector('#ww-score').textContent='Your rating: '+b.dataset.score+'/10';div.querySelectorAll('[data-score]').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#reader').append(div)};
+const wwOpen=openStory;openStory=function(s){wwPanel.hidden=true;const v=wwRead('ww-views');v[s.url]=(v[s.url]||0)+1;wwSave('ww-views',v);wwOpen(s);const ratings=wwRead('ww-ratings');const div=document.createElement('div');div.className='ww-rating';div.innerHTML='<h3>Weirdness Meter</h3><p id="ww-score">'+(ratings[s.url]?'Your rating: '+ratings[s.url]+'/10':'How weird is this story?')+'</p>'+Array.from({length:10},(_,i)=>'<button aria-label="Rate '+(i+1)+' out of 10" aria-pressed="'+(ratings[s.url]===i+1)+'" data-score="'+(i+1)+'">'+(i+1)+'</button>').join('');div.onclick=e=>{const b=e.target.closest('[data-score]');if(!b)return;ratings[s.url]=+b.dataset.score;wwSave('ww-ratings',ratings);div.querySelector('#ww-score').textContent='Your rating: '+b.dataset.score+'/10';div.querySelectorAll('[data-score]').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#reader').append(div);if(s.license){const p=document.createElement('p');p.innerHTML='Text by Wikipedia contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. See the linked source for revision history.';$('#reader').append(p)}};
 </script></body></html>
