@@ -154,7 +154,7 @@ function render(){
  let all=[...new Map([...picks.filter(s=>s.summary||s.desc),...editorial.filter(s=>s.summary||s.owned&&s.body)].map(s=>[s.url,s])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
  let list=page===7?saved.filter(s=>s.summary||s.desc||s.owned&&s.body):page===6?picks.filter(s=>s.summary||s.desc):page<2?all:all.filter(s=>s.cat===page);
  if(home){
- const featured=editorial.filter(s=>s.image&&(s.summary||s.owned&&s.body)).slice().sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+ const featured=editorial.filter(s=>s.image&&(s.summary||s.owned&&s.body)).sort((a,b)=>Number(b.featured===true)-Number(a.featured===true)||(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
  const front=[...new Map([...featured,...all].map(s=>[s.url,s])).values()];
  $('.lead').innerHTML=front[0]?card(front[0]):'<p>Loading editorial stories…</p>';$('.side').innerHTML=front.slice(1,3).map(s=>card(s)).join('');
  $('#wire').innerHTML=front.slice(3,8).map((s,i)=>card(s,i+1)).join('');
@@ -170,7 +170,7 @@ function openStory(s){
  activeStory=s;$('.grid').style.display='none';$('#bottom').hidden=true;$('#reader').hidden=false;
  const owned=s.owned===true&&typeof s.body==='string'&&s.body.trim();
  const body=owned?s.body:(s.summary||s.desc||'');
- $('#reader').innerHTML='<button id="backstory">← Back to stories</button><div class="k" style="margin-top:24px">'+esc(sections[s.cat]||'News')+'</div><h1>'+esc(s.title)+'</h1><div class="src">'+esc(s.source)+(s.date?' · '+esc(s.date):'')+'</div>'+storyArt(s)+'<div class="body"><div class="k" style="margin-top:24px">'+(owned?'Original article':s.summary?'WILDWIRE summary':'Story brief')+'</div>'+(body?body.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p>A headline is currently available for this story. A verified summary has not yet been published.</p>')+'</div><div class="credit"><div class="k">Source</div><p>'+esc(s.source)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Read original story ↗</a></div>';
+ $('#reader').innerHTML='<button id="backstory">← Back to stories</button><div class="k" style="margin-top:24px">'+esc(sections[s.cat]||'News')+'</div><h1>'+esc(s.title)+'</h1><div class="src">'+esc(s.source)+(s.date?' · '+esc(s.date):'')+'</div>'+storyArt(s)+'<div class="body"><div class="k" style="margin-top:24px">'+(owned?'Original article':s.summary?'WILDWIRE summary':'Story brief')+'</div>'+(body?body.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p>A headline is currently available for this story. A verified summary has not yet been published.</p>')+'</div><div class="credit"><div class="k">Source</div><p>'+esc(s.source)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Read original story ↗</a>'+(/^https:\/\/x\.com\/[a-z0-9_]+\/status\/\d+$/i.test(s.xPost||'')?'<p><a href="'+esc(s.xPost)+'" target="_blank" rel="noopener noreferrer">View original post on X ↗</a></p>':'')+'</div>';
  $('#backstory').onclick=()=>go(page);window.scrollTo(0,0)
 }
 $('main').onclick=e=>{let a=e.target.closest('[data-story]');if(a){e.preventDefault();openStory(items[+a.dataset.story]);return}let b=e.target.closest('[data-id]');if(!b)return;let s=items[b.dataset.id];saved=saved.some(x=>x.url===s.url)?saved.filter(x=>x.url!==s.url):[s,...saved];write('ww-stars',saved);render()};

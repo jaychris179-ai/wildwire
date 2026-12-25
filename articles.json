@@ -1,5 +1,58 @@
 [
   {
+    "cat": 3,
+    "title": "Egypt Unearths the Tomb of a Prince Who Restored Pyramids",
+    "desc": "A burial shaft at Saqqara connects three stone sarcophagi to the family of Ramesses II.",
+    "summary": "Archaeologists at Saqqara, south of Cairo, uncovered a burial chamber linked to Khaemwaset, a son of Ramesses II who lived about 3,200 years ago. Egyptian officials said the chamber held three sarcophagi, two attributed to the prince and one to his mother, Queen Isetnofret. The excavation also turned up funerary jars and amulets.\n\nKhaemwaset was a high priest of Ptah with an unusual interest in Egypt’s own past. He restored monuments that were already ancient in his lifetime and left inscriptions identifying their builders. Some Egyptologists see him as an early predecessor of their profession. The announcement did not say whether any mummies were recovered.",
+    "source": "Live Science",
+    "url": "https://www.livescience.com/archaeology/ancient-egyptians/absolutely-spectacular-3-200-year-old-tomb-of-ramesses-iis-son-found-in-egypt",
+    "xPost": "https://x.com/LiveScience/status/2135817971587260461",
+    "image": "art/2026-12-25-egypt-tomb.webp",
+    "imageAlt": "Linocut illustration of a ladder descending into an Egyptian burial chamber with stone sarcophagi",
+    "featured": true,
+    "date": "2026-12-25",
+    "owned": false
+  },
+  {
+    "cat": 5,
+    "title": "Saturn’s Largest Moon Has a New Chemical Clue",
+    "desc": "A telescope array has confirmed methanimine in the hazy atmosphere of Titan.",
+    "summary": "Astronomers using the ALMA telescope array in Chile have confirmed methanimine in the atmosphere of Titan, Saturn’s largest moon. The team identified the molecule by matching three characteristic features in the radio spectrum. Researchers had predicted it would be present in Titan’s atmosphere.\n\nMethanimine can serve as a precursor to more complex compounds, including the amino acid glycine and the DNA base adenine. The team detected neither of those compounds in this study. The discovery gives researchers a way to test how far that chemistry can proceed in Titan’s cold atmosphere.",
+    "source": "ALMA Observatory",
+    "url": "https://www.almaobservatory.org/en/press-releases/alma-detects-a-molecule-linked-to-prebiotic-chemistry-in-titans-atmosphere/",
+    "xPost": "https://x.com/LiveScience/status/2135678302111285271",
+    "image": "art/2026-12-25-titan.webp",
+    "imageAlt": "Linocut illustration of Titan’s hazy landscape and lake with Saturn beyond",
+    "date": "2026-12-25",
+    "owned": false
+  },
+  {
+    "cat": 3,
+    "title": "A School Renovation Uncovers a Roman Dagger in Portugal",
+    "desc": "Archaeological work near a village school turned up an iron dagger about 1,800 years old.",
+    "summary": "Before renovation work at a school in Valpereiro, northeastern Portugal, archaeologist Pedro Vaz investigated ground near the Chapel of São Geraldo. Among the pottery, coins and glass he found was a Roman iron dagger called a pugio. Vaz dates it to between the middle of the second century and the early third century.\n\nRoman soldiers carried this type of dagger, which makes its findspot especially interesting. The site appears to have been a rural settlement, and one possibility is that a military veteran lived there. The finds give archaeologists a clue to the settlement’s past, while the identity of the dagger’s owner remains unknown.",
+    "source": "Live Science",
+    "url": "https://www.livescience.com/archaeology/romans/1-800-year-old-roman-dagger-found-in-portugal-was-the-same-type-used-to-kill-julius-caesar",
+    "xPost": "https://x.com/LiveScience/status/2135330007262367952",
+    "image": "art/2026-12-25-roman-dagger.webp",
+    "imageAlt": "Linocut illustration of an ancient iron dagger emerging from earth beside pottery fragments",
+    "date": "2026-12-25",
+    "owned": false
+  },
+  {
+    "cat": 2,
+    "title": "A Florida Manhunt Ends at a Texas Flea Market",
+    "desc": "Texas Rangers and state troopers arrested two men at a flea market in Alamo after authorities issued an alert.",
+    "summary": "An investigation into the death of Trey Highsmith in Jackson County, Florida, led authorities to a flea market near the southern tip of Texas. The Texas Department of Public Safety said Rangers and state troopers located and arrested two men at the Alamo Flea Market after an alert went out earlier that day.\n\nFlorida authorities said Juan Ortega Jr. was wanted on an open count of murder and Brandon Ortega was wanted on a charge of accessory to murder. WJHG reported that the Jackson County sheriff credited several state and federal agencies for assisting in the case. Both men are presumed innocent.",
+    "source": "WJHG",
+    "url": "https://www.wjhg.com/2026/12/22/two-wanted-jackson-county-murder-case-taken-into-custody-texas/",
+    "xPost": "https://x.com/CrimeTalkNet/status/2136595353340158042",
+    "image": "art/2026-12-25-texas-flea-market.webp",
+    "imageAlt": "Linocut illustration of vendor tents at a South Texas flea market near sunset",
+    "date": "2026-12-25",
+    "owned": false
+  },
+  {
     "cat": 2,
     "title": "An Idaho Beard Becomes a Christmas Record",
     "summary": "Joel Strasser turned his facial hair into a holiday decoration at a December 5 charity event in Caldwell, Idaho. UPI reported that he secured a Guinness record by attaching nearly seven pounds of mistletoe.\n\nThe stunt follows earlier records involving ornaments and other objects tucked into his beard. This time, the festive greenery even served as a spot for a couple to kiss.",
