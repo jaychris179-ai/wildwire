@@ -1,6 +1,65 @@
 const feeds=['"Florida man" OR "bizarre arrest"','"bizarre incident" OR "unusual festival"','"odd news" OR "escaped animal"','"strange discovery" OR "rare species"'];
 const direct=["https://www.nasa.gov/feed/","https://science.nasa.gov/feed/","https://www.jpl.nasa.gov/feeds/news/","https://www.smithsonianmag.com/rss/science-nature/","https://www.sciencedaily.com/rss/strange_offbeat.xml"];
 
+const rssBackups = {
+  "0": [
+    [
+      "https://www.theguardian.com/us-news/rss",
+      "The Guardian"
+    ],
+    [
+      "https://www.npr.org/rss/rss.php?id=1003",
+      "NPR"
+    ]
+  ],
+  "1": [
+    [
+      "https://www.theguardian.com/world/rss",
+      "The Guardian"
+    ],
+    [
+      "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "BBC News"
+    ]
+  ],
+  "2": [
+    [
+      "https://rss.upi.com/news/odd_news.rss",
+      "UPI"
+    ],
+    [
+      "https://www.theguardian.com/world/animals/rss",
+      "The Guardian"
+    ]
+  ],
+  "3": [
+    [
+      "https://www.theguardian.com/science/rss",
+      "The Guardian"
+    ],
+    [
+      "https://www.livescience.com/feeds/all",
+      "Live Science"
+    ]
+  ],
+  "6": [
+    [
+      "https://www.nasa.gov/centers-and-facilities/jpl/feed/",
+      "NASA JPL"
+    ]
+  ],
+  "7": [
+    [
+      "https://www.smithsonianmag.com/rss/smart-news/",
+      "Smithsonian"
+    ],
+    [
+      "https://www.livescience.com/feeds/all",
+      "Live Science"
+    ]
+  ]
+};
+
 // Only fixed publisher feeds are fetched; no visitor-supplied URLs or prompts.
 async function digest(env){
  const editorialFeeds=[...direct,"https://rss.upi.com/news/odd_news.rss"];
@@ -46,13 +105,30 @@ export default {async scheduled(event,env,ctx){ctx.waitUntil(digest(env))},async
  if(!/^[0-8]$/.test(id||''))return new Response('Invalid feed',{status:400});
  const key=new Request(u.origin+'/api/rss?feed='+id);
  const cache=caches.default;const hit=await cache.match(key);if(hit)return hit;
- try{
- const upstream=new URL(Number(id)<4?'https://news.google.com/rss/search':direct[Number(id)-4]);
- if(Number(id)<4)upstream.search=new URLSearchParams({q:'('+feeds[Number(id)]+') when:14d',hl:'en-US',gl:'US',ceid:'US:en'});
- const r=await fetch(upstream,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/rss+xml, application/xml'}});
- if(!r.ok)throw Error('Upstream '+r.status);
- const body=await r.text();if(!/<(?:rss|feed|rdf:RDF)[\s>]/i.test(body)||body.length>3000000)throw Error('Invalid RSS');
- const out=new Response(body,{headers:{'Content-Type':'application/rss+xml; charset=utf-8','Cache-Control':'public, max-age=600','X-Content-Type-Options':'nosniff'}});
- ctx.waitUntil(cache.put(key,out.clone()));return out;
- }catch{return new Response('RSS temporarily unavailable',{status:502,headers:{'Cache-Control':'no-store'}});}
+ const primary = new URL(Number(id)<4 ? 'https://news.google.com/rss/search' : direct[Number(id)-4]);
+ if(Number(id)<4) primary.search = new URLSearchParams({q:'('+feeds[Number(id)]+') when:14d',hl:'en-US',gl:'US',ceid:'US:en'});
+ const candidates = [[primary, null], ...(rssBackups[id] || [])];
+ for (const [url, source] of candidates) {
+  try {
+   const response = await fetch(url, {
+    signal: AbortSignal.timeout(candidates.length === 1 ? 10000 : 4000),
+    headers: {Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml, */*;q=0.5'},
+   });
+   if (!response.ok) continue;
+   const body = await response.text();
+   if (body.length > 3000000 || !/<(?:rss|feed|rdf:RDF)[\s>]/i.test(body) || !/<(?:item|entry)[\s>]/i.test(body)) continue;
+   const headers = {
+    'Content-Type':'application/rss+xml; charset=utf-8',
+    'Cache-Control': source ? 'public, max-age=300' : 'public, max-age=600',
+    'X-Content-Type-Options':'nosniff',
+   };
+   if (source) headers['X-Wildwire-Feed-Source'] = source;
+   const out = new Response(body, {headers});
+   ctx.waitUntil(cache.put(key, out.clone()));
+   return out;
+  } catch (error) {
+   console.log('RSS fetch failed', id, new URL(url).hostname, String(error));
+  }
+ }
+ return new Response('RSS temporarily unavailable',{status:502,headers:{'Cache-Control':'no-store'}});
 }};

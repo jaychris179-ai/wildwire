@@ -184,7 +184,7 @@ async function getFeed(q,i){
  if(xml.querySelector('parsererror'))throw Error('Invalid RSS');
  return Array.from(xml.querySelectorAll('item, entry')).flatMap(it=>{
  const get=k=>it.querySelector(k)?.textContent?.trim()||'';
- const ms=Date.parse(get('pubDate')||get('published')||get('updated')),url=get('link')||it.querySelector('link[rel="alternate"],link[href]')?.getAttribute('href'),raw=get('title'),source=i<4?(get('source')||'Google News'):q;
+ const ms=Date.parse(get('pubDate')||get('published')||get('updated')),url=get('link')||it.querySelector('link[rel="alternate"],link[href]')?.getAttribute('href'),raw=get('title'),source=res.headers.get('X-Wildwire-Feed-Source')||(i<4?(get('source')||'Google News'):q);
  if(!/^https:\/\//i.test(url||'')||!raw||!Number.isFinite(ms)||ms<Date.now()-15*86400000||ms>Date.now()+300000)return [];
  const suffix=' - '+source,title=raw.endsWith(suffix)?raw.slice(0,-suffix.length):raw;
  const plain=x=>new DOMParser().parseFromString(x,'text/html').body.textContent.trim();
