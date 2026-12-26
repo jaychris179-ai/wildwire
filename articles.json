@@ -1,5 +1,54 @@
 [
   {
+    "cat": 5,
+    "title": "Thousands of Whales Find a Summer Feeding Ground Off East Greenland",
+    "desc": "Surveys found fin, humpback and minke whales feeding far up Greenland’s east coast as sea ice declined.",
+    "summary": "From the deck of a research ship off East Greenland in August 2025, observers saw as many as 50 baleen whales gathered at once. Aerial surveys in 2015 and 2024 also found fin, humpback and minke whales along much of the coast, with sightings reaching about 70 degrees north.\n\nResearchers estimate that roughly 16,000 whales from the three species use the study area. They link the gatherings to warmer water, reduced sea ice and shifting prey, including capelin. The whales may change how nutrients and energy move through the local food web, a question the researchers say warrants further study.",
+    "source": "Frontiers in Marine Science",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1839547/full",
+    "imageAlt": "Linocut of baleen whales surfacing among ice off East Greenland",
+    "featured": true,
+    "date": "2026-12-25",
+    "owned": false,
+    "image": "art/2026-12-25-east-greenland-whales.webp"
+  },
+  {
+    "cat": 4,
+    "title": "A Japanese Robot Solves a Rubik’s Cube in 81 Milliseconds",
+    "desc": "Mitsubishi Electric took back a Guinness title with a robot that finished the puzzle in less than a tenth of a second.",
+    "summary": "Mitsubishi Electric’s cube-solving robot needed just 81 milliseconds to turn a scrambled 3-by-3 puzzle into six solid-colored faces. The timed run took place on November 26, and UPI reported the record on December 24. The previous mark was 103 milliseconds, set by a Purdue University team in 2025.\n\nThe machine, called TOKUFASTbot3 Version 2, uses fast vision and movement controls. Mitsubishi’s team built it to demonstrate the precision of its factory automation equipment. The new mark shaved 22 milliseconds from a record that was already just over a tenth of a second.",
+    "source": "UPI",
+    "url": "https://www.upi.com/Odd_News/2026/12/24/japan-guinness-world-records-robot-puzzle-cube/9321798117045/",
+    "imageAlt": "Linocut of mechanical grippers rotating a colorful puzzle cube",
+    "date": "2026-12-25",
+    "owned": false,
+    "image": "art/2026-12-25-cube-solving-robot.webp"
+  },
+  {
+    "cat": 2,
+    "title": "At Seal Beach, Santa Comes In on a Longboard",
+    "desc": "A California surf instructor carries on a December tradition started by his father decades ago.",
+    "summary": "Spectators near the Seal Beach Pier saw a surfer in a red wetsuit and Santa hat paddle into the Pacific on December 23. Underneath the costume was Michael Pless Jr., a longtime longboarder who goes out in the outfit throughout December, even when the waves are small.\n\nPless told the Associated Press that his father started the tradition in the late 1960s. The two run a local surf school, and the elder Pless still puts on a Santa suit to pose with families. The younger Pless grows his white beard for a year and plans to shave it the day after Christmas.",
+    "source": "Associated Press",
+    "url": "https://apnews.com/article/2950b6130a1d624900d3e41ae1608dd5",
+    "imageAlt": "Linocut of a surfer dressed as Santa riding a wave beside Seal Beach Pier",
+    "date": "2026-12-25",
+    "owned": false,
+    "image": "art/2026-12-25-seal-beach-surfing-santa.webp"
+  },
+  {
+    "cat": 5,
+    "title": "Hubble Finds a Star Drawing In a Planet’s Escaping Atmosphere",
+    "desc": "Hydrogen from a Neptune-sized world appears to follow its host star’s magnetic field inward.",
+    "summary": "A young planet about 140 light-years away is losing hydrogen from its upper atmosphere. When astronomers studied the planet with Hubble, they saw gas heading toward its star at up to about 250 miles per second. The planet, DS Tucanae A b, circles the star every eight days.\n\nThe researchers compared Hubble’s ultraviolet observations with models. Their best explanation is that the young star’s magnetic field catches some of the escaping gas and channels it inward. The finding gives astronomers a way to investigate how magnetic fields can change the atmospheres of planets early in their lives.",
+    "source": "NASA Science",
+    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+    "imageAlt": "Linocut of glowing gas trailing from a planet toward its host star",
+    "date": "2026-12-25",
+    "owned": false,
+    "image": "art/2026-12-25-star-siphons-planet-atmosphere.webp"
+  },
+  {
     "cat": 3,
     "title": "Egypt Unearths the Tomb of a Prince Who Restored Pyramids",
     "desc": "A burial shaft at Saqqara connects three stone sarcophagi to the family of Ramesses II.",
@@ -9,7 +58,6 @@
     "xPost": "https://x.com/LiveScience/status/2135817971587260461",
     "image": "art/2026-12-25-egypt-tomb.webp",
     "imageAlt": "Linocut illustration of a ladder descending into an Egyptian burial chamber with stone sarcophagi",
-    "featured": true,
     "date": "2026-12-25",
     "owned": false
   },
