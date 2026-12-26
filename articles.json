@@ -1,5 +1,54 @@
 [
   {
+    "cat": 3,
+    "title": "An Italian Village Is Voting on Rights for Bees",
+    "desc": "A proposal in Sant’Angelo Limosano would recognize ecological rights for wild bees as well as honeybees.",
+    "summary": "The council in Sant’Angelo Limosano, a village in Italy’s Molise region, is due to vote on December 29 on a proposal to recognize the ecological rights of bees. The Guardian reports that it would apply to wild bees as well as the honeybees kept by beekeepers.\n\nSupporters say the proposal would give the town a framework for protecting the habitats and food sources bees need. The vote is still ahead, so the proposal has yet to become local policy.",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/environment/2026/dec/25/italy-town-votes-bees-rights-first-europe",
+    "imageAlt": "Linocut of a bee on a blossom overlooking an Italian hill village",
+    "featured": true,
+    "date": "2026-12-26",
+    "owned": false,
+    "image": "art/2026-12-26-italian-bee-rights.webp"
+  },
+  {
+    "cat": 3,
+    "title": "A Pebble Garden Emerges From an Ancient Greek Banquet Hall",
+    "desc": "Archaeologists at Mieza found a floor mosaic depicting flowers and nymphs at a site linked to Alexander the Great.",
+    "summary": "A banquet hall in northern Greece has yielded an elaborate mosaic made from naturally colored pebbles. Greece’s Ministry of Culture announced the find at Mieza, near modern Naousa. The floor covers roughly 1,615 square feet and depicts flowers and figures identified as nymphs.\n\nThe mosaic dates to the fourth century BCE. Researchers associate the gymnasium complex with the school where Aristotle is widely believed to have taught the young Alexander the Great. That connection makes the hall intriguing in its own right, alongside the skill it took to make a detailed picture from uncut stones.",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/archaeologists-in-greece-unearthed-a-pebble-mosaic-floor-of-blooming-flowers-and-nymphs-at-the-gymnasium-where-aristotle-tutored-alexander-the-great-180990113/",
+    "imageAlt": "Linocut interpretation of a floral pebble mosaic uncovered at a Greek excavation",
+    "date": "2026-12-26",
+    "owned": false,
+    "image": "art/2026-12-26-mieza-pebble-mosaic.webp"
+  },
+  {
+    "cat": 2,
+    "title": "Two Orphaned Florida Panther Cubs Find a Home Together",
+    "desc": "A rescued female cub named Miccochoobe has joined another young Florida panther at the Central Florida Zoo.",
+    "summary": "Florida wildlife officers found a young female panther in Collier County after her mother was killed by a vehicle. The cub, named Miccochoobe and nicknamed Micco, was five months old when she was found. She is now at the Central Florida Zoo & Botanical Gardens.\n\nAfter Micco cleared quarantine, zoo staff introduced her to Peppercorn, another orphaned Florida panther. The zoo says the introduction went well. The two juveniles will remain under the care of its animal and veterinary teams.",
+    "source": "Central Florida Zoo & Botanical Gardens",
+    "url": "https://www.centralfloridazoo.org/injured-florida-panther-finds-new-home-at-the-central-florida-zoo-botanical-gardens/",
+    "imageAlt": "Linocut of a young Florida panther among palmettos and cypress trees",
+    "date": "2026-12-26",
+    "owned": false,
+    "image": "art/2026-12-26-orphaned-florida-panthers.webp"
+  },
+  {
+    "cat": 4,
+    "title": "An Ontario Squirrel Takes Its Pizza Up a Tree",
+    "desc": "A dog walker in Hamilton filmed a squirrel tucking into a slice on a branch.",
+    "summary": "A dog walker in Hamilton, Ontario, caught an unexpectedly familiar lunch on video: a squirrel sitting in a tree with a whole slice of pizza. In the clip, the squirrel holds the slice in its front paws and works on it from the relative quiet of its branch.\n\nUPI reported the sighting on December 24. One detail in the video drew particular attention: the squirrel starts at the crust end of the slice.",
+    "source": "UPI",
+    "url": "https://www.upi.com/Odd_News/2026/12/24/canada-squirrel-pizza-hamilton-ontario/9091798117721/",
+    "imageAlt": "Linocut of a squirrel on a tree branch holding a slice of pizza",
+    "date": "2026-12-26",
+    "owned": false,
+    "image": "art/2026-12-26-ontario-pizza-squirrel.webp"
+  },
+  {
     "cat": 5,
     "title": "MIT Turns Plastic Waste Into Ingredients for a Protein Bar",
     "desc": "Researchers made a prototype snack using nutrients produced from compounds derived from discarded plastic.",
@@ -61,7 +110,6 @@
     "source": "Frontiers in Marine Science",
     "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1839547/full",
     "imageAlt": "Linocut of baleen whales surfacing among ice off East Greenland",
-    "featured": true,
     "date": "2026-12-25",
     "owned": false,
     "image": "art/2026-12-25-east-greenland-whales.webp"
