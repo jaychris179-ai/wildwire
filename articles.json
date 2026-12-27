@@ -1,5 +1,54 @@
 [
   {
+    "cat": 2,
+    "title": "Washington’s Working Cats Get a Second Chance",
+    "desc": "A rescue group places outdoor cats with residents and businesses looking to deter rodents.",
+    "summary": "In Washington, D.C., the Humane Rescue Alliance has a placement program for some shelter cats that are poorly suited to indoor life. Its Blue Collar Cats program matches them with people or businesses that can care for the animals and want help discouraging rats and mice.\n\nThe Guardian reported on December 26 that the program has placed more than 500 cats across the Washington region since 2017. Adopters agree to provide ongoing care, including food, water and outdoor shelter. The aim is to give cats that struggle in a conventional home another place to live.",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/us-news/2026/dec/26/washington-dc-rats-blue-collar-cats",
+    "imageAlt": "Linocut of a cat perched on a brick wall in a Washington rowhouse alley",
+    "featured": true,
+    "date": "2026-12-27",
+    "owned": false,
+    "image": "art/2026-12-27-dc-working-cats.webp"
+  },
+  {
+    "cat": 3,
+    "title": "Stargazers Want to Keep the Scottish Highlands Dark",
+    "desc": "A proposed reserve would protect stretches of the northwestern Highlands from light pollution.",
+    "summary": "Astronomers are backing a proposal to create a dark-sky reserve in the northwestern Scottish Highlands. The plan would bring several stretches of glens and mountains under one designation. The Guardian reported on December 26 that the full area would cover about 3% of Scotland’s landmass.\n\nThe group would need to show that the skies are dark enough to see the Milky Way with the naked eye. Mark Washer, who is leading the proposal, is discussing it with local groups. The reserve still needs approval.",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/uk-news/2026/dec/26/astronomers-stargazers-dark-sky-reserve-scottish-highlands",
+    "imageAlt": "Linocut of a stargazer and telescope beside a Highland loch under the Milky Way",
+    "date": "2026-12-27",
+    "owned": false,
+    "image": "art/2026-12-27-scottish-dark-sky-reserve.webp"
+  },
+  {
+    "cat": 3,
+    "title": "Divers Bring 26 Workers Out of a Flooded Bolivian Mine",
+    "desc": "The miners spent nearly two days underground after floodwater entered a gold mine near Sorata.",
+    "summary": "Floodwaters trapped workers at the San Lorenzo de Luriacani gold mine near Sorata, Bolivia, on December 22. Navy divers took part in the operation that brought 26 miners out alive on December 23, according to Bolivia’s state news agency ABI.\n\nOne miner died while trying to get out during the flooding. Bolivia’s defense minister confirmed on December 24 that rescuers had recovered his body. The survivors had spent nearly two days underground.",
+    "source": "Agencia Boliviana de Información",
+    "url": "https://abi.bo/sorata-defensa-confirma-recuperacion-del-cuerpo-de-un-minero-fallecido-en-luriacani-tras-riada/",
+    "imageAlt": "Linocut of helmeted rescuers with lights at a mine entrance in the Bolivian Andes",
+    "date": "2026-12-27",
+    "owned": false,
+    "image": "art/2026-12-27-sorata-mine-rescue.webp"
+  },
+  {
+    "cat": 5,
+    "title": "A Roman Telescope Image Holds More Than 10 Million Stars",
+    "desc": "NASA’s image of the Large Magellanic Cloud gives astronomers a wide view of a galaxy that orbits ours.",
+    "summary": "An image from NASA’s Nancy Grace Roman Space Telescope shows more than 10 million stars in the Large Magellanic Cloud. The field centers on a dense bar of stars offset from the middle of the dwarf galaxy, about 163,000 light-years away.\n\nNASA first released the image on December 7, and Live Science revisited it on December 27. The wide field lets researchers see neighboring parts of the galaxy together in fine detail. Repeated observations also let them follow stars whose brightness changes over time.",
+    "source": "NASA Science",
+    "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-captures-oddball-stars-blinking-in-large-magellanic-cloud/",
+    "imageAlt": "Linocut interpretation of a dwarf galaxy with a bright tilted bar of stars",
+    "date": "2026-12-27",
+    "owned": false,
+    "image": "art/2026-12-27-roman-magellanic-stars.webp"
+  },
+  {
     "cat": 3,
     "title": "An Italian Village Is Voting on Rights for Bees",
     "desc": "A proposal in Sant’Angelo Limosano would recognize ecological rights for wild bees as well as honeybees.",
@@ -7,7 +56,6 @@
     "source": "The Guardian",
     "url": "https://www.theguardian.com/environment/2026/dec/25/italy-town-votes-bees-rights-first-europe",
     "imageAlt": "Linocut of a bee on a blossom overlooking an Italian hill village",
-    "featured": true,
     "date": "2026-12-26",
     "owned": false,
     "image": "art/2026-12-26-italian-bee-rights.webp"
