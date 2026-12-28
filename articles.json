@@ -1,5 +1,55 @@
 [
   {
+    "cat": 3,
+    "title": "Two Lawsuits Reveal Shakespeare’s Early Money Troubles",
+    "desc": "Newly identified court papers place the playwright in debt disputes while plague kept London’s theaters closed.",
+    "summary": "Two court records from 1593 and 1594 offer a glimpse of William Shakespeare before he was an established playwright. Lucy Munro of King’s College London and her collaborators identified him in two debt cases. One, brought in 1593, also names actor Richard Burbage, who later became one of Shakespeare’s closest professional partners.\n\nThe researchers identified all seven defendants in that case as actors, raising the possibility that they worked in the same company. The records date to a period when plague repeatedly closed London’s theaters. King’s College London announced the findings on December 16, and Smithsonian Magazine reported on them on December 28.",
+    "source": "King’s College London",
+    "url": "https://www.kcl.ac.uk/news/shakespeares-early-financial-troubles-revealed-in-newly-discovered-court-records",
+    "imageAlt": "Linocut of a quill and folded court papers in an Elizabethan room",
+    "featured": true,
+    "date": "2026-12-28",
+    "owned": false,
+    "image": "art/2026-12-28-shakespeare-debt-records.webp"
+  },
+  {
+    "cat": 3,
+    "title": "South Africa’s Spinning Drivers Take Their Sport to a Bigger Stage",
+    "desc": "A motorsport with roots in Soweto is drawing new drivers and international audiences.",
+    "summary": "At a dedicated motorsport venue south of Johannesburg, drivers perform tight turns and choreographed stunts for crowds. The discipline is called spinning. It took shape in Soweto in the 1980s, and Motorsport South Africa recognized it as an official sport in 2014.\n\nThe Guardian’s December 28 report follows drivers including Nalo Mangena, known as Dankie Darlie, and Samkeliso Thubane, known as Sam Sam. Most spinners remain amateurs, but sponsorship has helped Thubane take the sport abroad, performing at events as far away as Austria and Kazakhstan.",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
+    "imageAlt": "Linocut of a sedan trailing tire smoke at a South African motorsport arena",
+    "date": "2026-12-28",
+    "owned": false,
+    "image": "art/2026-12-28-south-africa-spinning.webp"
+  },
+  {
+    "cat": 2,
+    "title": "Texas Counted 697 Nests for a Rare Sea Turtle",
+    "desc": "The 2026 count of Kemp’s ridley nests was 55% higher than the year before.",
+    "summary": "Wildlife teams counted 697 Kemp’s ridley sea turtle nests on Texas beaches in 2026, up from 449 in 2025. The U.S. Fish and Wildlife Service announced the figures on November 9. The count measures nests, and some females lay more than one nest in a season.\n\nA U.S.–Mexico conservation effort began in 1978, when some eggs from Rancho Nuevo, Mexico, were brought to Padre Island for incubation. The first tagged turtles were seen returning there to nest in 1996. The agency says some of the turtles nesting in 2026 descended from those reintroduced animals.",
+    "source": "U.S. Fish & Wildlife Service",
+    "url": "https://www.fws.gov/press-release/2026-11/kemps-ridley-sea-turtle-nests-increase-across-texas-beaches-2026",
+    "redditPost": "https://www.reddit.com/r/UpliftingNews/comments/1ycavv5/",
+    "imageAlt": "Linocut of a Kemp’s ridley sea turtle leaving tracks on a Texas beach",
+    "date": "2026-12-28",
+    "owned": false,
+    "image": "art/2026-12-28-texas-kemps-ridley-nests.webp"
+  },
+  {
+    "cat": 4,
+    "title": "An Idaho Record Breaker Burst 747 Balloons in a Minute",
+    "desc": "David Rush’s June record with boxing gloves resurfaced in a December 28 UPI report.",
+    "summary": "David Rush burst 747 balloons in one minute while wearing boxing gloves, according to Guinness World Records. The attempt took place in Boise, Idaho, on June 13, 2026.\n\nUPI highlighted the feat on December 28. The total works out to more than 12 balloons per second on average. Guinness tracks it as a specific category for records set with boxing gloves.",
+    "source": "Guinness World Records",
+    "url": "https://www.guinnessworldrecords.com/world-records/735811-most-balloons-burst-with-boxing-gloves-in-one-minute",
+    "imageAlt": "Linocut of red boxing gloves surrounded by colorful balloons",
+    "date": "2026-12-28",
+    "owned": false,
+    "image": "art/2026-12-28-idaho-boxing-glove-balloons.webp"
+  },
+  {
     "cat": 2,
     "title": "Washington’s Working Cats Get a Second Chance",
     "desc": "A rescue group places outdoor cats with residents and businesses looking to deter rodents.",
@@ -7,7 +57,6 @@
     "source": "The Guardian",
     "url": "https://www.theguardian.com/us-news/2026/dec/26/washington-dc-rats-blue-collar-cats",
     "imageAlt": "Linocut of a cat perched on a brick wall in a Washington rowhouse alley",
-    "featured": true,
     "date": "2026-12-27",
     "owned": false,
     "image": "art/2026-12-27-dc-working-cats.webp"
