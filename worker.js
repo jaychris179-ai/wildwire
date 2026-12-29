@@ -87,8 +87,66 @@ async function digest(env){
  }
  if(fresh.length)await env.DIGEST.put('published',JSON.stringify([...fresh,...previous].slice(0,100)));
 }
+const tipLimit = 8192;
+
+async function readTip(request) {
+ const reader = request.body?.getReader();
+ if (!reader) return null;
+ const decoder = new TextDecoder('utf-8', {fatal:true});
+ let size = 0, body = '';
+ try {
+  for (;;) {
+   const {done,value} = await reader.read();
+   if (done) break;
+   size += value.byteLength;
+   if (size > tipLimit) { await reader.cancel(); return null; }
+   body += decoder.decode(value, {stream:true});
+  }
+  return JSON.parse(body + decoder.decode());
+ } catch { return null; }
+}
+
+async function receiveTip(request,env,url) {
+ const reply = (status, body, headers = {}) => Response.json(body,{
+  status, headers:{'Cache-Control':'no-store', ...headers}
+ });
+ if (request.method !== 'POST') return reply(405,{error:'Method not allowed'},{Allow:'POST'});
+ if (request.headers.get('Origin') !== url.origin) return reply(403,{error:'Origin not allowed'});
+ if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json')
+  return reply(415,{error:'Expected JSON'});
+ const data = await readTip(request);
+ if (!data || typeof data !== 'object') return reply(400,{error:'Invalid tip'});
+ const tip = {};
+ for (const [field,max] of Object.entries({title:160,url:2048,location:120,details:2000})) {
+  const value = typeof data[field] === 'string' ? data[field].trim() : '';
+  if (!value || value.length > max) return reply(400,{error:'Invalid tip field'});
+  tip[field] = value;
+ }
+ let source;
+ try { source = new URL(tip.url); } catch { return reply(400,{error:'Invalid source URL'}); }
+ if (!['http:','https:'].includes(source.protocol) || source.username || source.password)
+  return reply(400,{error:'Invalid source URL'});
+ const id = crypto.randomUUID();
+ const receivedAt = new Date().toISOString();
+ const bucket = Math.floor(Date.now()/600000);
+ const client = request.headers.get('CF-Connecting-IP') || 'unknown';
+ const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bucket+':'+client));
+ const key = 'tip-rate:'+Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+ try {
+  const count = await env.DIGEST.get(key,{type:'json'}) || 0;
+  if (count >= 3) return reply(429,{error:'Tip limit reached'},{'Retry-After':'600'});
+  await env.DIGEST.put(key,JSON.stringify(count+1),{expirationTtl:600});
+  await env.DIGEST.put('tip:'+receivedAt+':'+id,JSON.stringify({...tip,receivedAt}),{expirationTtl:7776000});
+  return reply(201,{received:true});
+ } catch (error) {
+  console.log('Tip storage failed',String(error));
+  return reply(503,{error:'Tip storage temporarily unavailable'});
+ }
+}
+
 export default {async scheduled(event,env,ctx){ctx.waitUntil(digest(env))},async fetch(request,env,ctx){
  const u=new URL(request.url);
+ if(u.pathname==='/api/tips')return receiveTip(request,env,u);
  if(u.pathname==='/api/editorial'){if(request.method!=='GET')return new Response('Method not allowed',{status:405});return Response.json(await env.DIGEST.get('published',{type:'json'})||[],{headers:{'Cache-Control':'public, max-age=300'}})}
  if(u.pathname==='/api/history'){
  if(request.method!=='GET')return new Response('Method not allowed',{status:405});

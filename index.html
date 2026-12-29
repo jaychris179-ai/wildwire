@@ -70,6 +70,7 @@ footer{background:var(--ink);color:var(--paper);padding:30px 4%;gap:20px}
 .ww-archive-card:not(:has(.art)){grid-template-columns:1fr}
 .ww-archive-card button:empty{display:none}
 .art.daily{display:block;background:none;width:100%;height:auto;object-fit:cover}
+.ww-edition-lead{max-width:680px;margin:16px 0}.ww-edition-lead a{display:block;font-weight:bold;margin-bottom:8px}
 </style>
 
 <style>
@@ -165,7 +166,7 @@ function render(){
  $('#title').textContent=home?'More Stories':page===7?'Saved Stories':q&&page===0?'Search Results':sections[page];
  $('.list').innerHTML=list.filter(s=>(s.title+' '+s.source+' '+(s.desc||'')).toLowerCase().includes(q)).map(s=>card(s)).join('')||'<p>'+(page===7&&!q?'Use the bookmark beside a story to save it here.':'No matches. Try another search or section.')+'</p>';
 }
-function go(i){activeStory=null;$("#reader").hidden=true;$("#bottom").hidden=false;page=i;$('input').value='';$('#find').hidden=true;render();window.scrollTo(0,0)}
+function go(i){if(wwRoutedHash())history.replaceState(null,'',location.pathname+location.search);wwPanel.hidden=true;activeStory=null;$("#reader").hidden=true;$("#bottom").hidden=false;page=i;$('input').value='';$('#find').hidden=true;render();window.scrollTo(0,0)}
 $('nav').onclick=e=>{if(e.target.dataset.page)go(+e.target.dataset.page)};
 $('#saved').onclick=()=>go(page===7?0:7);
 function openStory(s){
@@ -202,15 +203,21 @@ async function refresh(){
  $('#state').textContent=results.length?'Feeds checked at '+new Date().toLocaleTimeString()+' · Updates every 10 minutes':news.length?'Feeds unavailable. Showing cached headlines and editorial picks.':'Feeds unavailable. Showing editorial picks.'
  }finally{busy=false;$('#refresh').disabled=false}
 }
-async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;let generated=[];try{const g=await fetch('/api/editorial');if(g.ok){const j=await g.json();if(Array.isArray(j))generated=j}}catch{}editorial=[...new Map([...generated,...a].map(x=>[x.url,x])).values()].filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,desc:s.summary||s.desc||'',art:null}));render()}catch{}}
+async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;let generated=[];try{const g=await fetch('/api/editorial');if(g.ok){const j=await g.json();if(Array.isArray(j))generated=j}}catch{}editorial=[...new Map([...generated,...a].map(x=>[x.url,x])).values()].filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,desc:s.summary||s.desc||'',art:null}));render();if(!activeStory&&wwRoutedHash()&&(!wwResults.length||wwPanel.hidden))wwRoute()}catch{}}
 $('#refresh').onclick=()=>{refresh();loadEditorial()};render();loadEditorial();refresh();setInterval(()=>{refresh();loadEditorial()},600000)
 
 const wwAll=()=>[...new Map([...picks.filter(s=>s.summary||s.desc),...editorial.filter(s=>s.summary||s.owned&&s.body)].map(x=>[x.url,x])).values()];
 const wwRead=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}};
 const wwSave=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const wwText=s=>[s.title,s.summary,s.desc].join(' ');
-const wwRegions=[['North America',/\b(US|U\.S\.|America|Florida|Idaho|Tennessee|Colorado|Missouri|Indiana|Montana|Maine|California|Canada|Virginia|Mexico)\b/i,145,90],['South America',/Brazil|Argentina|Chile|Peru|Colombia|Ecuador/i,235,205],['Europe',/Europe|Britain|England|UK|France|Germany|Italy|Spain|Norway|Scotland/i,365,75],['Africa',/Africa|Egypt|Kenya|Nigeria|Congo|Morocco/i,385,160],['Asia',/Asia|China|Japan|Thailand|India|Indonesia|Vietnam|Korea/i,510,100],['Oceania',/Australia|Queensland|New Zealand|Oceania/i,590,225]];
-const wwFeatures=['The Daily Weird','World Weirdness Map','Strange But True','The Florida Files','This Day in Weird History','The Unexplained','Weirdness Meter','Trending Now','Breaking News','Surprise Me','Submit a Story','Daily Newsletter'];
+const wwRegions=[['North America',/\b(U\.S\.|United States|Florida|Idaho|Tennessee|Colorado|Missouri|Indiana|Montana|Maine|California|Canada|Virginia|Mexico|Toronto|Ontario|Washington|Texas|Massachusetts|Philadelphia|Guatemala|Greenland|Montréal)\b/i,145,90],['South America',/Brazil|Argentina|Chile|Peru|Colombia|Ecuador|Bolivia|Venezuela/i,235,205],['Europe',/Europe|Britain|England|UK|France|Germany|Italy|Spain|Norway|Scotland|Scottish|Portugal|Greece|Greek|London/i,365,75],['Africa',/Africa|Egypt|Kenya|Nigeria|Congo|Morocco|Gabon/i,385,160],['Asia',/Asia|China|Japan|Thailand|India|Indonesia|Vietnam|Korea|Sri Lanka/i,510,100],['Oceania',/Australia|Queensland|New Zealand|Oceania/i,590,225],['Antarctica',/Antarctica|McMurdo Sound/i,350,270]];
+function wwInRegion(story,region){
+ const pattern=wwRegions[region][1];
+ const slug=wwSlug(story);
+ if(/venezuelan-new-year-grapes$/.test(slug))return region===0;
+ return pattern.test([story.title,story.summary||story.desc].join(' '));
+}
+const wwFeatures=['The Daily Weird','Where It Happened','Strange But True','The Florida Files','This Day in Weird History','The Unexplained','Weirdness Meter','Trending Now','Breaking News','Surprise Me','Send a Tip','Daily Newsletter','Today’s Edition','The Follow-Up','The Sunday Seven'];
 $('#ww-links').innerHTML=wwFeatures.map((x,i)=>'<button data-feature="'+i+'">'+esc(x)+'</button>').join('');
 let wwTick=0,wwCurrent=null;
 function wwTicker(){const a=editorial.filter(s=>s.summary||s.owned&&s.body);if(!a.length)return;wwCurrent=a[wwTick++%a.length];$('#ww-headline').textContent=wwCurrent.title}
@@ -218,10 +225,10 @@ $('#ww-headline').onclick=()=>{if(wwCurrent)openStory(wwCurrent)};
 setInterval(wwTicker,8000);setTimeout(wwTicker,1500);
 const wwPanel=$('#ww-panel');
 function wwList(a){return a.length?a.slice(0,35).map((x,i)=>'<div class="ww-archive-card"><button data-ww-story="'+i+'" aria-label="'+esc(x.title)+'">'+storyArt(x)+'</button><div><button data-ww-story="'+i+'">'+esc(x.title)+'</button><p class="ww-note">'+esc(x.source)+'</p></div></div>').join(''):'<p>No matching stories yet. Check back as the wire updates.</p>'}
-let wwResults=[],wwHistoryRequest=0;
+let wwResults=[],wwHistoryRequest=0,wwLastSurprise;
 function wwShow(i,region){const request=++wwHistoryRequest;wwPanel.hidden=false;const all=wwAll(), verified=editorial.filter(x=>x.summary||x.owned), latest=verified.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));let body='',a=[];
 if(i===0)a=latest.slice(0,1);
-if(i===1){body='<p>Explore stories by named locations. Locations are inferred from article text, not precise incident coordinates.</p><div class="ww-map"><svg viewBox="0 0 700 290" aria-label="Schematic world map"><g fill="#a9b5a0" stroke="#65796d"><path d="M35 48L120 25 225 52 205 115 155 142 105 115 60 85Z"/><path d="M185 140L270 157 255 220 220 272 190 215Z"/><path d="M310 50L390 32 445 55 425 105 355 110Z"/><path d="M330 115L425 120 445 170 390 245 350 200Z"/><path d="M420 40L630 35 665 95 590 150 515 125 470 100Z"/><path d="M545 195L635 185 665 240 580 255Z"/></g>'+wwRegions.map(([n,re,x,y],j)=>'<g data-region="'+j+'" tabindex="0" role="button" aria-label="'+n+'"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#ba391e"/><text x="'+x+'" y="'+(y+4)+'" fill="white" text-anchor="middle" font-size="11">'+all.filter(s=>re.test(wwText(s))).length+'</text></g>').join('')+'</svg></div><div class="ww-region">'+wwRegions.map(([n],j)=>'<button data-region="'+j+'">'+n+'</button>').join('')+'</div>';if(region!=null){body+='<h3>'+wwRegions[region][0]+'</h3>';a=all.filter(s=>wwRegions[region][1].test(wwText(s)))}}
+if(i===1){body='<p>Explore stories by named locations. Map markers group stories by region.</p><div class="ww-map"><svg viewBox="0 0 700 290" aria-label="Schematic world map"><g fill="#a9b5a0" stroke="#65796d"><path d="M35 48L120 25 225 52 205 115 155 142 105 115 60 85Z"/><path d="M185 140L270 157 255 220 220 272 190 215Z"/><path d="M310 50L390 32 445 55 425 105 355 110Z"/><path d="M330 115L425 120 445 170 390 245 350 200Z"/><path d="M420 40L630 35 665 95 590 150 515 125 470 100Z"/><path d="M545 195L635 185 665 240 580 255Z"/></g>'+wwRegions.map(([n,re,x,y],j)=>'<g data-region="'+j+'" tabindex="0" role="button" aria-label="'+n+'"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#ba391e"/><text x="'+x+'" y="'+(y+4)+'" fill="white" text-anchor="middle" font-size="11">'+all.filter(s=>wwInRegion(s,j)).length+'</text></g>').join('')+'</svg></div><div class="ww-region">'+wwRegions.map(([n],j)=>'<button data-region="'+j+'">'+n+'</button>').join('')+'</div>';if(region!=null){body+='<h3>'+wwRegions[region][0]+'</h3>';a=all.filter(s=>wwInRegion(s,region))}}
 if(i===2)a=latest;
 if(i===3)a=all.filter(s=>/\bFlorida\b/i.test(wwText(s)));
 if(i===4){const d=new Date();a=all.filter(s=>{const t=new Date(s.date);return t.getMonth()===d.getMonth()&&t.getDate()===d.getDate()&&t.getFullYear()<d.getFullYear()});body='<p>Historical events from Wikipedia, with unusual events prioritized when available.</p><label>Choose a date <input id="ww-history-date" type="date" value="'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'"></label><div id="ww-history-results" role="status">Loading archive…</div>'}
@@ -229,10 +236,19 @@ if(i===5){a=all.filter(s=>/mystery|unexplained|mysterious|unknown|wow! signal|un
 if(i===6){a=latest;body='<p>Open an article to rate its weirdness from 1 to 10. Ratings are saved on this device.</p>'}
 if(i===7){const v=wwRead('ww-views');a=all.filter(s=>v[s.url]).sort((a,b)=>v[b.url]-v[a.url]);body='<p>Most read on this device. Site-wide rankings require shared storage.</p>'}
 if(i===8)a=latest;
-if(i===9){if(all.length)openStory(all[Math.floor(Math.random()*all.length)]);wwPanel.hidden=true;return}
-if(i===10)body='<p>Prepare a news tip with a source link. Online submission is not connected yet; copy your tip to share with the editor.</p><form id="ww-tip"><input name="title" placeholder="Story headline" required><input name="url" type="url" placeholder="Source URL" required><textarea name="details" placeholder="Why is it unusual?" required></textarea><button type="submit">Copy story tip</button><p role="status" id="ww-form-status"></p></form>';
+if(i===9){
+ const illustrated=all.filter(s=>s.image&&storyArt(s));
+ const choices=illustrated.filter(s=>s.url!==wwLastSurprise);
+ const pool=choices.length?choices:illustrated;
+ if(pool.length){const story=pool[Math.floor(Math.random()*pool.length)];wwLastSurprise=story.url;wwPanel.hidden=true;openStory(story);return}
+ body='<p>The illustrated archive is loading. Try again in a moment.</p>';
+}
+if(i===10)body='<p>Send the editors a link and tell us what makes the story unusual. Tips are private and may be reviewed for publication.</p><form id="ww-tip"><label>Headline<input name="title" maxlength="160" required></label><label>Source URL<input name="url" type="url" maxlength="2048" required></label><label>Location<input name="location" maxlength="120" required></label><label>Why it’s unusual<textarea name="details" maxlength="2000" required></textarea></label><button type="submit">Send tip</button><p role="status" id="ww-form-status"></p></form>';
 if(i===11)body='<p>Read the latest editorial digest in your browser. Email subscriptions are not yet connected.</p><button id="ww-digest">Read today’s digest</button>';
-wwResults=a;wwPanel.innerHTML='<div class="row"><h2>'+wwFeatures[i]+'</h2><button id="ww-dismiss" aria-label="Close section">×</button></div>'+body+((i<9&&i!==1||i===1&&region!=null)?wwList(a):'');
+if(i===12)body=wwEdition(region);
+if(i===13)body=wwFollowUps(region);
+if(i===14)body=wwSunday();
+wwResults=i<12?a:wwResults;wwPanel.innerHTML='<div class="row"><h2>'+wwFeatures[i]+'</h2><button id="ww-dismiss" aria-label="Close section">×</button></div>'+body+((i<9&&i!==1||i===1&&region!=null)?wwList(a):'');
 }
 async function wwLoadHistory(){
  const input=$('#ww-history-date'),target=$('#ww-history-results');if(!input||!target)return;
@@ -244,9 +260,165 @@ async function wwLoadHistory(){
  }catch{if(token===wwHistoryRequest)target.textContent='Archive unavailable; try another date or check back later.'}
 }
 wwPanel.addEventListener('change',e=>{if(e.target.id==='ww-history-date')wwLoadHistory()});
-$('#ww-links').onclick=e=>{const b=e.target.closest('[data-feature]');if(b){wwShow(+b.dataset.feature);if(+b.dataset.feature===4)wwLoadHistory()}};
-wwPanel.onclick=e=>{const t=e.target.closest('[data-ww-story],[data-region],#ww-dismiss,#ww-digest');if(!t)return;if(t.id==='ww-dismiss')wwPanel.hidden=true;else if(t.id==='ww-digest'){wwResults=editorial.slice(0,10);wwPanel.innerHTML='<h2>Daily editorial digest</h2>'+wwList(wwResults)}else if(t.dataset.region!=null)wwShow(1,+t.dataset.region);else if(t.dataset.wwStory!=null){wwPanel.hidden=true;openStory(wwResults[+t.dataset.wwStory])}};
+$('#ww-links').onclick=e=>{const b=e.target.closest('[data-feature]');if(b){
+ const feature=Number(b.dataset.feature);
+ if(feature===12||feature===13||feature===14){
+  const hash=['#edition','#follow-up','#sunday-seven'][feature-12];
+  if(location.hash===hash)wwRoute();else location.hash=hash;
+  return;
+ }
+ if(wwRoutedHash())history.replaceState(null,'',location.pathname+location.search);
+ wwShow(feature);if(+b.dataset.feature===4)wwLoadHistory()}};
+wwPanel.onclick=e=>{const link=e.target.closest('a[href^="#article="]');
+ if(link&&wwRoutedHash()&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();
+  history.pushState({wwFrom:location.hash},'',link.hash);
+  wwRoute();
+  return;
+ }
+ const t=e.target.closest('[data-ww-story],[data-region],#ww-dismiss,#ww-digest');if(!t)return;if(t.id==='ww-dismiss'){
+ wwPanel.hidden=true;
+ if(wwRoutedHash())history.replaceState(null,'',location.pathname+location.search);
+ }else if(t.id==='ww-digest'){wwResults=editorial.slice(0,10);wwPanel.innerHTML='<h2>Daily editorial digest</h2>'+wwList(wwResults)}else if(t.dataset.region!=null)wwShow(1,+t.dataset.region);else if(t.dataset.wwStory!=null){const story=wwResults[+t.dataset.wwStory];
+ if(!story)return;
+ if(wwRoutedHash()){
+  history.pushState({wwFrom:location.hash},'','#article='+encodeURIComponent(wwSlug(story)));
+  wwRoute();
+ }else openStory(story)}};
 wwPanel.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.region!=null){e.preventDefault();wwShow(1,+e.target.dataset.region)}};
-wwPanel.onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await navigator.clipboard.writeText([f.get('title'),f.get('url'),f.get('details')].join('\n'));$('#ww-form-status').textContent='Copied. No tip has been sent.'}catch{$('#ww-form-status').textContent='Clipboard unavailable. Copy the fields manually.'}};
-const wwOpen=openStory;openStory=function(s){wwPanel.hidden=true;const v=wwRead('ww-views');v[s.url]=(v[s.url]||0)+1;wwSave('ww-views',v);wwOpen(s);const ratings=wwRead('ww-ratings');const div=document.createElement('div');div.className='ww-rating';div.innerHTML='<h3>Weirdness Meter</h3><p id="ww-score">'+(ratings[s.url]?'Your rating: '+ratings[s.url]+'/10':'How weird is this story?')+'</p>'+Array.from({length:10},(_,i)=>'<button aria-label="Rate '+(i+1)+' out of 10" aria-pressed="'+(ratings[s.url]===i+1)+'" data-score="'+(i+1)+'">'+(i+1)+'</button>').join('');div.onclick=e=>{const b=e.target.closest('[data-score]');if(!b)return;ratings[s.url]=+b.dataset.score;wwSave('ww-ratings',ratings);div.querySelector('#ww-score').textContent='Your rating: '+b.dataset.score+'/10';div.querySelectorAll('[data-score]').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#reader').append(div);if(s.license){const p=document.createElement('p');p.innerHTML='Text by Wikipedia contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. See the linked source for revision history.';$('#reader').append(p)}};
+wwPanel.onsubmit=async e=>{
+ if(e.target.id!=='ww-tip')return;
+ e.preventDefault();
+ const form=e.target,status=form.querySelector('[role=status]'),submit=form.querySelector('[type=submit]');
+ submit.disabled=true;status.textContent='Sending…';
+ try{
+  const response=await fetch('/api/tips',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+  if(response.status===429){status.textContent='Too many tips were sent recently. Please try again later.';return}
+  if(response.status===400){status.textContent='Check that all fields are filled in and the source URL starts with http:// or https://.';return}
+  if(!response.ok)throw Error('Tip submission failed');
+  form.reset();status.textContent='Tip received. Thank you.';
+ }catch{status.textContent='Your tip could not be sent. Please try again.'}
+ finally{submit.disabled=false}
+};
+const wwOpen=openStory;openStory=function(s){wwPanel.hidden=true;const v=wwRead('ww-views');v[s.url]=(v[s.url]||0)+1;wwSave('ww-views',v);wwOpen(s);const update=wwUpdates.find(x=>x.story===wwSlug(s));if(update){
+ const related=document.createElement('p');
+ related.innerHTML='<a href="#follow-up='+encodeURIComponent(update.story)+'">Read the follow-up →</a>';
+ $('#reader').append(related);
+}const ratings=wwRead('ww-ratings');const div=document.createElement('div');div.className='ww-rating';div.innerHTML='<h3>Weirdness Meter</h3><p id="ww-score">'+(ratings[s.url]?'Your rating: '+ratings[s.url]+'/10':'How weird is this story?')+'</p>'+Array.from({length:10},(_,i)=>'<button aria-label="Rate '+(i+1)+' out of 10" aria-pressed="'+(ratings[s.url]===i+1)+'" data-score="'+(i+1)+'">'+(i+1)+'</button>').join('');div.onclick=e=>{const b=e.target.closest('[data-score]');if(!b)return;ratings[s.url]=+b.dataset.score;wwSave('ww-ratings',ratings);div.querySelector('#ww-score').textContent='Your rating: '+b.dataset.score+'/10';div.querySelectorAll('[data-score]').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#reader').append(div);if(s.license){const p=document.createElement('p');p.innerHTML='Text by Wikipedia contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. See the linked source for revision history.';$('#reader').append(p)}};
+
+function wwSlug(story){
+ const file=story.image?.match(/^art\/([^/]+)\.[a-z]+$/i);
+ return file?.[1]||story.url;
+}
+
+const wwUpdates=[{
+ story:'2026-12-29-toronto-letter-1967',
+ title:'What the Toronto letter’s stamp tells us',
+ text:'The stamp was issued for the opening day of Expo 67. A relative of the intended recipient recalled collecting stamps at the time and suggested his older brother may have mailed the envelope for him. That remains a possibility, and Canada Post says it could not establish what caused the delay.',
+ source:'Newser, citing the Toronto Star',
+ url:'https://www.newser.com/story/402381/letter-arrives-at-toronto-store-nearly-60-years-late.html'
+}];
+
+function wwStoryLink(story,label){
+ return '<a href="#article='+encodeURIComponent(wwSlug(story))+'">'+esc(label||story.title)+'</a>';
+}
+
+function wwEditionDate(story){
+ return story.editionDate||story.image?.match(/^art\/(\d{4}-\d{2}-\d{2})-/)?.[1];
+}
+
+function wwDateLabel(day){
+ return new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
+}
+
+function wwEditionCards(stories){
+ wwResults=stories;
+ return wwList(stories);
+}
+
+function wwEdition(day){
+ const stories=editorial.filter(s=>wwEditionDate(s)&&s.image&&(s.summary||s.owned&&s.body));
+ const dates=[...new Set(stories.map(wwEditionDate))].sort().reverse();
+ const selected=day||dates[0],index=dates.indexOf(selected);
+ if(index<0){wwResults=[];return dates.length?'<p>No edition is available for this date.</p>':'<p>Loading editions…</p>'}
+ if(!day)history.replaceState(null,'','#edition='+selected);
+ const edition=stories.filter(s=>wwEditionDate(s)===selected);
+ const scheduled=edition.find(s=>selected===s.featuredFrom?.slice(0,10));
+ const lead=scheduled||edition.find(s=>s.featured)||edition[0];
+ const ordered=[lead,...edition.filter(s=>s!==lead)];
+ return '<p class="ww-note">'+wwDateLabel(selected)+'</p><div class="ww-region">'+
+  (dates[index+1]?'<a href="#edition='+dates[index+1]+'">← Previous edition</a>':'')+
+  (dates[index-1]?'<a href="#edition='+dates[index-1]+'">Next edition →</a>':'')+
+  '</div><div class="ww-edition-lead">'+wwStoryLink(lead,lead.title)+storyArt(lead)+'</div>'+
+  (ordered.length>1?wwEditionCards(ordered.slice(1)):'');
+}
+
+function wwFollowUps(slug){
+ const updates=slug?wwUpdates.filter(x=>x.story===slug):wwUpdates;
+ return updates.map(update=>{
+  const original=editorial.find(s=>wwSlug(s)===update.story);
+  return '<article><h3>'+esc(update.title)+'</h3><p>'+esc(update.text)+'</p>'+
+   (original?'<p>'+wwStoryLink(original,'Read the original WILDWIRE story')+'</p>':'')+
+   '<p><a href="'+esc(update.url)+'">'+esc(update.source)+'</a></p></article>';
+ }).join('')||'<p>No follow-up has been published for this story.</p>';
+}
+
+function wwSunday(){
+ const now=new Date();
+ const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ const sunday=new Date(day+'T12:00:00Z');
+ sunday.setUTCDate(sunday.getUTCDate()-sunday.getUTCDay());
+ const end=sunday.toISOString().slice(0,10);
+ sunday.setUTCDate(sunday.getUTCDate()-6);
+ const start=sunday.toISOString().slice(0,10);
+ const weekly=editorial.filter(s=>s.image&&(s.summary||s.owned&&s.body)&&wwEditionDate(s)>=start&&wwEditionDate(s)<=end);
+ const lineup=weekly.slice().sort((a,b)=>wwEditionDate(b).localeCompare(wwEditionDate(a)));
+ const varied=[...new Set(lineup.map(s=>s.cat))].map(cat=>lineup.find(s=>s.cat===cat));
+ const picks=[...varied,...lineup.filter(s=>!varied.includes(s))].slice(0,7);
+ return '<p class="ww-note">Week ending '+wwDateLabel(end)+'</p>'+
+  (picks.length?'<p>From the editor: Start with '+wwStoryLink(picks[0])+'. The rest of the roundup takes you through the week’s archive.</p>':'')+
+  wwEditionCards(picks);
+}
+
+function wwRoutedHash(){
+ return /^#(?:edition|follow-up|sunday-seven|article)(?:=|$)/.test(location.hash);
+}
+
+function wwRoute(){
+ if(!wwRoutedHash())return;
+ const [route,...valueParts]=location.hash.slice(1).split('=');
+ let value;
+ try{value=decodeURIComponent(valueParts.join('='))}catch{return}
+ if(activeStory){
+  activeStory=null;
+  $('#reader').hidden=true;
+  $('#bottom').hidden=false;
+  render();
+ }
+ if(route==='article'){
+  const story=wwAll().find(s=>wwSlug(s)===value);
+  if(story){
+   openStory(story);
+   $('#backstory').onclick=()=>{
+    const origin=history.state?.wwFrom;
+    if(origin)history.back();
+    else location.hash='#edition';
+   };
+  }else if(editorial.length){
+   history.replaceState(null,'','#edition');
+   wwRoute();
+  }
+  return;
+ }
+ const feature={edition:12,'follow-up':13,'sunday-seven':14}[route];
+ wwShow(feature,value||undefined);
+ wwPanel.scrollIntoView({block:'nearest'});
+}
+
+window.addEventListener('hashchange',()=>{
+ if(wwRoutedHash())wwRoute();
+ else{wwPanel.hidden=true;if(activeStory)go(page)}
+});
+wwRoute();
+
 </script></body></html>
