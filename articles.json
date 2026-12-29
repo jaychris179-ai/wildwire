@@ -1,5 +1,54 @@
 [
   {
+    "cat": 4,
+    "title": "A Letter From 1967 Finally Reaches a Toronto Store",
+    "desc": "A shop owner found a decades-old envelope addressed to the president of the business that once occupied her storefront.",
+    "summary": "On December 15, a mail carrier delivered a battered envelope from 1967 to Au Lit Fine Linens in Toronto. The Toronto Star traced the addressee, P. Kornblum, to Beverly Bedding & Upholstery, a furniture business that once operated at the same address and closed in the 1980s.\n\nThe stamp was issued for Expo 67 in Montreal. Inside the envelope was a piece of cardboard with part of a signature. The sender has not been confirmed, and Canada Post could not say what caused the delay.",
+    "source": "Toronto Star",
+    "url": "https://www.thestar.com/news/gta/a-letter-to-a-mr-p-from-1967-a-mysterious-piece-of-mail-lands-at-north-york-store-nearly-60-years-late/article_2a6f46b9-7b6d-410c-9f15-5023137033de.html",
+    "date": "2026-12-28",
+    "owned": false,
+    "image": "art/2026-12-29-toronto-letter-1967.webp",
+    "imageAlt": "Linocut of a worn envelope on a shop counter overlooking a snowy Toronto street",
+    "featured": true
+  },
+  {
+    "cat": 3,
+    "title": "Sri Lanka’s Navy Guides a Struggling Elephant Back to Shore",
+    "desc": "A foot patrol spotted the animal off Kirinda and called in a rescue boat.",
+    "summary": "A Sri Lanka Navy foot patrol spotted an elephant struggling in the sea near Nidangala, off Kirinda, on December 26. The navy sent a boat from its nearby Malima Recreational Diving Centre to help the animal reach land.\n\nThe elephant made it back to shore after about an hour. The navy said it contacted wildlife officials to attend to the animal. Its account did not say how the elephant came to be offshore.",
+    "source": "Sri Lanka Navy",
+    "url": "https://news.navy.lk/operations-news/2026/december/a-race-against-time-at-sea-sri-lanka-navy-saves-elephant-from-drowning-off-kirinda.html",
+    "date": "2026-12-26",
+    "owned": false,
+    "image": "art/2026-12-29-kirinda-elephant-rescue.webp",
+    "imageAlt": "Linocut of an elephant bobbing in rough water near a rescue boat off Sri Lanka"
+  },
+  {
+    "cat": 5,
+    "title": "Why Antarctica’s Erebus Ice Tongue Has a Sawtooth Edge",
+    "desc": "A 2001 satellite image shows how waves have shaped a long finger of ice in McMurdo Sound.",
+    "summary": "A satellite image from 2001, revisited by Live Science on December 29, shows a roughly seven-mile extension of glacier ice reaching out from Ross Island into McMurdo Sound. Waves help shape the jagged edges that make the Erebus Ice Tongue stand out from above.\n\nA large piece broke off in 2013. A 2024 study suggested that longer periods without surrounding sea ice could expose the tongue to more wave action and make it more prone to breaking. The December report looked back at the image and the research without reporting a new break.",
+    "source": "Live Science",
+    "url": "https://www.livescience.com/planet-earth/antarctica/giant-serrated-ice-tongue-protruding-from-antarcticas-largest-active-volcano-could-soon-be-snapped-in-half-earth-from-space",
+    "date": "2026-12-29",
+    "owned": false,
+    "image": "art/2026-12-29-erebus-ice-tongue.webp",
+    "imageAlt": "Aerial linocut of a serrated Antarctic ice tongue extending into dark blue water"
+  },
+  {
+    "cat": 3,
+    "title": "For Venezuelans Abroad, New Year’s Wishes Come With Twelve Grapes",
+    "desc": "A Philadelphia community organizer shares the foods and rituals that mark midnight for her family.",
+    "summary": "Harianned Chaurel of the Philadelphia-based group Gente de Venezuela described her family’s New Year’s traditions to The Guardian. They gather for dinner and serve hallacas alongside lentil soup, which symbolizes the abundance they hope for in the year ahead.\n\nAt midnight, Chaurel eats twelve grapes, making a wish with each one. The custom is also practiced in Spain and elsewhere in Latin America. Her family is teaching it to her nieces and nephews, some of whom want to share it with their classmates.",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/us-news/2026/dec/29/venezuelan-new-years-eve-rituals",
+    "date": "2026-12-29",
+    "owned": false,
+    "image": "art/2026-12-29-venezuelan-new-year-grapes.webp",
+    "imageAlt": "Linocut still life of grapes and banana-leaf-wrapped hallacas on a New Year’s table"
+  },
+  {
     "cat": 3,
     "title": "Two Lawsuits Reveal Shakespeare’s Early Money Troubles",
     "desc": "Newly identified court papers place the playwright in debt disputes while plague kept London’s theaters closed.",
@@ -7,7 +56,6 @@
     "source": "King’s College London",
     "url": "https://www.kcl.ac.uk/news/shakespeares-early-financial-troubles-revealed-in-newly-discovered-court-records",
     "imageAlt": "Linocut of a quill and folded court papers in an Elizabethan room",
-    "featured": true,
     "date": "2026-12-28",
     "owned": false,
     "image": "art/2026-12-28-shakespeare-debt-records.webp"
