@@ -1,5 +1,59 @@
 [
   {
+    "cat": 5,
+    "title": "A Rare White Panda in China Has Reached Adulthood",
+    "desc": "Seven years of camera-trap footage show a pale-coated giant panda growing up in the forests of Sichuan.",
+    "summary": "A young giant panda with white fur appeared on an infrared camera in Sichuan’s Wolong area in 2019. Researchers kept recording the animal through April 2026 and confirmed that it had reached adulthood in the wild. The team published its findings in Ecology and Evolution on December 10, and Smithsonian Magazine revisited the study on December 29.\n\nFootage of the bear’s pinkish iris points to possible albinism, which the team has yet to confirm genetically. Cameras also recorded a second pale cub in 2024 following a mother with typical black-and-white markings. The researchers have yet to establish whether the two pale pandas are related.",
+    "source": "Ecology and Evolution",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13855354/",
+    "date": "2026-12-10",
+    "image": "art/2026-12-30-wolong-white-panda.webp",
+    "imageAlt": "Linocut of a white giant panda walking through bamboo in a misty Sichuan forest",
+    "featured": true,
+    "editionDate": "2026-12-30",
+    "owned": false
+  },
+  {
+    "cat": 2,
+    "title": "A 1953 Shipwreck Is Linked to Oiled Seabirds in California",
+    "desc": "Rescuers have recovered 557 live birds, and preliminary tests point to the wreck of the Jacob Luckenbach.",
+    "summary": "Wildlife crews have been collecting oil-coated birds along the California coast between Monterey and Bodega Bay. On December 29, the Oiled Wildlife Care Network reported recovering 557 birds alive. Common murres made up the largest group, and the network had released 23 birds by the time of its update.\n\nPreliminary lab results link the oil to the Jacob Luckenbach, a freighter that sank off San Francisco in 1953. California officials had linked earlier mystery spills to the same ship and removed oil from it after identifying the source in 2002. The state’s investigation into the current incident is ongoing.",
+    "source": "Oiled Wildlife Care Network, UC Davis",
+    "url": "https://owcn.vetmed.ucdavis.edu/monterey-bodega-bay-oiled-bird-event-2026",
+    "date": "2026-12-29",
+    "image": "art/2026-12-30-california-oiled-seabirds.webp",
+    "imageAlt": "Linocut of a gloved wildlife worker tending to a common murre on a towel",
+    "editionDate": "2026-12-30",
+    "owned": false
+  },
+  {
+    "cat": 3,
+    "title": "Romania’s Bear Dancers Drum Their Way Into the New Year",
+    "desc": "In towns in northeastern Romania, dancers don heavy bearskins and take to the streets for a winter ritual.",
+    "summary": "On December 27, dancers in bearskins filled the streets of Moinești, Romania, moving to drums, whistles and flutes. Many of the costumes have bright red tassels, and some are handed down within families. The Associated Press reported the procession as part of a series of celebrations in Romania’s Moldavia region.\n\nThe custom is associated with driving away evil spirits and bringing good luck for the year ahead. Groups once visited homes to perform, and today’s gatherings bring performers of different ages into the streets. The festival’s finale is scheduled for December 30 in nearby Comănești.",
+    "source": "Associated Press",
+    "url": "https://apnews.com/article/romania-bears-festival-dancing-tradition-77b2cdf1e9791443acd477a28df6fafa",
+    "date": "2026-12-28",
+    "image": "art/2026-12-30-romania-bear-dancers.webp",
+    "imageAlt": "Linocut of Romanian folk dancers in brown bearskins with red tassels and an accompanying drummer",
+    "editionDate": "2026-12-30",
+    "owned": false
+  },
+  {
+    "cat": 4,
+    "title": "A Dentist in Mexico Takes Pokémon Cards Toward the Bill",
+    "desc": "A clinic in Puebla offers collectors trade-in credit for some dental procedures.",
+    "summary": "David Ochoa, a dentist and Pokémon card collector in Puebla, Mexico, has started accepting trading cards as partial payment for some treatments. He told the New York Post he came up with the idea after noticing how readily people spent money on their collections while putting off spending on their health.\n\nThe first trade, on December 1, took $30 off a tooth extraction. A second patient used two cards to reduce the cost of fillings. Ochoa checks what comparable cards have been selling for and offers about 80 percent of that value in credit. UPI picked up the story on December 29.",
+    "source": "New York Post",
+    "url": "https://nypost.com/2026/12/26/world-news/mexican-dentist-accepts-pokemon-cards-as-payment-for-tooth-extractions-fillings/",
+    "date": "2026-12-26",
+    "image": "art/2026-12-30-puebla-dentist-trading-cards.webp",
+    "imageAlt": "Linocut of collectible trading cards changing hands at a dental clinic counter",
+    "redditPost": "https://www.reddit.com/r/PokemonTCGPhilippines/comments/1ywoiw4/",
+    "editionDate": "2026-12-30",
+    "owned": false
+  },
+  {
     "cat": 4,
     "title": "A Letter From 1967 Finally Reaches a Toronto Store",
     "desc": "A shop owner found a decades-old envelope addressed to the president of the business that once occupied her storefront.",
@@ -9,8 +63,7 @@
     "date": "2026-12-28",
     "owned": false,
     "image": "art/2026-12-29-toronto-letter-1967.webp",
-    "imageAlt": "Linocut of a worn envelope on a shop counter overlooking a snowy Toronto street",
-    "featured": true
+    "imageAlt": "Linocut of a worn envelope on a shop counter overlooking a snowy Toronto street"
   },
   {
     "cat": 3,
