@@ -1,5 +1,59 @@
 [
   {
+    "cat": 2,
+    "title": "Rhode Island’s Mystery Bird Still Has Birders Guessing",
+    "desc": "A student heard an unfamiliar call on campus. Weeks later, photos and recordings still haven’t settled the bird’s identity.",
+    "summary": "On December 1, University of Rhode Island student Zeke Steensma heard an unfamiliar call on the Kingston campus and spotted a yellow-bellied bird in a tree. He logged it as a possible western kingbird, a species rarely seen in Rhode Island. The sighting drew people to campus with cameras and binoculars, and soon the bird’s call and the markings on its tail had observers questioning that first identification.\n\nA Rhode Island wildlife biologist told The Boston Globe that the bird may be a hybrid of a western kingbird and either a tropical or Couch’s kingbird. The university first reported the sighting on December 9, and Smithsonian Magazine’s December 30 coverage said the identity was still unresolved.",
+    "source": "University of Rhode Island",
+    "url": "https://www.uri.edu/news/2026/12/mystery-bird-lands-at-uri/",
+    "date": "2026-12-09",
+    "redditPost": "https://www.reddit.com/r/RhodeIsland/comments/1yq9ytq/",
+    "image": "art/2026-12-31-rhode-island-mystery-kingbird.webp",
+    "imageAlt": "Linocut of a yellow-bellied bird on a bare branch above a Rhode Island campus",
+    "featured": true,
+    "editionDate": "2026-12-31",
+    "owned": false
+  },
+  {
+    "cat": 5,
+    "title": "A Fungus Gives Ordinary Wood an Eerie Green Glow",
+    "desc": "Swiss researchers tested four types of wood to see how each took on the natural glow known as foxfire.",
+    "summary": "In the wild, decaying wood can give off a faint green light when certain fungi grow through it. At the Swiss research institute Empa, scientists studied how that glow developed in pieces of ash, beech, maple and pine. The woods reached their brightest at different times, and the researchers measured how much material each lost as the fungus broke it down.\n\nThe team made a glowing wooden necklace as a demonstration. It’s a prototype for using foxfire in design, and the work still leaves practical questions about keeping the wood both luminous and sturdy. Empa released its account of the study on December 21, and Smithsonian Magazine revisited it on December 30.",
+    "source": "Empa",
+    "url": "https://www.admin.ch/en/newnsb/U0PCmj5ta4vO",
+    "date": "2026-12-21",
+    "image": "art/2026-12-31-empa-foxfire-wood.webp",
+    "imageAlt": "Linocut of blocks of wood glowing green on a dark laboratory bench",
+    "editionDate": "2026-12-31",
+    "owned": false
+  },
+  {
+    "cat": 3,
+    "title": "A Parachutist Landed Unhurt After Jumping From the Leaning Tower of Pisa",
+    "desc": "Italian police tracked down the man after he left the scene in the Piazza dei Miracoli.",
+    "summary": "Visitors to the Leaning Tower of Pisa saw a man descend by parachute and land on the grass on December 29. ANSA reported that he was unhurt and left the area after landing. Witnesses filmed the incident in the crowded square.\n\nPolice later stopped a 32-year-old man from Milan as he was preparing to leave Pisa and seized his equipment, ANSA reported. Italpress reported the next day that police had referred the case over alleged misuse of cultural property and were still investigating what happened.",
+    "source": "ANSA",
+    "url": "https://www.ansa.it/english/newswire/english_service/2026/12/29/man-jumps-from-leaning-tower-of-pisa-with-a-small-parachute-3_cd7a7ec6-77ee-4200-8022-81e7a86b3273.html",
+    "date": "2026-12-29",
+    "image": "art/2026-12-31-pisa-parachutist.webp",
+    "imageAlt": "Linocut of a parachute canopy beside the pale stone Leaning Tower of Pisa",
+    "editionDate": "2026-12-31",
+    "owned": false
+  },
+  {
+    "cat": 4,
+    "title": "A Raccoon Chased by Crows Made British Columbia’s Odd 911 List",
+    "desc": "The province’s emergency call operator says people also called about a lost earbud and a ride from the airport.",
+    "summary": "One person called 911 about a raccoon being chased by crows. Others called after dropping an earbud on a bus, getting the wrong fast-food order or wanting to know the time difference between two places. E-Comm, an emergency dispatch provider in British Columbia, included those calls in its December 29 roundup of ten unusual requests its staff received in 2026.\n\nThe annual list gives the dispatchers a chance to explain what happens when an unusual call comes in. Staff must first establish whether the caller needs emergency help. While they’re working that out, the operator says, someone who urgently needs police, firefighters or paramedics may be waiting.",
+    "source": "E-Comm 9-1-1",
+    "url": "https://www.ecomm911.ca/from-time-zones-to-airport-rides-e-comms-most-unusual-9-1-1-calls-of-2026/",
+    "date": "2026-12-29",
+    "image": "art/2026-12-31-british-columbia-raccoon-911.webp",
+    "imageAlt": "Linocut of a red telephone with a raccoon and two crows in a coastal forest",
+    "editionDate": "2026-12-31",
+    "owned": false
+  },
+  {
     "cat": 5,
     "title": "A Rare White Panda in China Has Reached Adulthood",
     "desc": "Seven years of camera-trap footage show a pale-coated giant panda growing up in the forests of Sichuan.",
@@ -9,7 +63,6 @@
     "date": "2026-12-10",
     "image": "art/2026-12-30-wolong-white-panda.webp",
     "imageAlt": "Linocut of a white giant panda walking through bamboo in a misty Sichuan forest",
-    "featured": true,
     "editionDate": "2026-12-30",
     "owned": false
   },
