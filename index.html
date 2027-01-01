@@ -75,7 +75,19 @@ footer{background:var(--ink);color:var(--paper);padding:30px 4%;gap:20px}
 
 <style>
 .ww-extra{border-block:1px solid var(--line);padding:14px 0;margin:18px 0}.ww-extra h2{font-size:24px;margin:12px 0}.ww-links{display:flex;flex-wrap:wrap;gap:12px 22px;font:bold 14px Arial,sans-serif}.ww-links button{text-decoration:underline;text-underline-offset:4px}.ww-ticker{display:flex;gap:12px;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);padding:10px 0;font:14px Arial,sans-serif}.ww-ticker b{color:var(--red);white-space:nowrap}.ww-ticker button{text-align:left}.ww-map{width:100%;max-width:760px;background:#e9e6d8;border:1px solid var(--line)}.ww-map button{padding:8px}.ww-panel{padding:16px 0}.ww-panel p{max-width:75ch}.ww-panel input,.ww-panel textarea{display:block;width:100%;max-width:560px;border:1px solid var(--line);padding:10px;margin:8px 0;background:var(--paper);color:var(--ink);font:16px Arial}.ww-panel button,.ww-rating button{border:1px solid var(--line);padding:8px 12px;margin:4px}.ww-rating{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.ww-panel a{text-decoration:underline}.ww-region{display:flex;flex-wrap:wrap;gap:6px}.ww-note{font:13px Arial;color:var(--ink)}.ww-map svg{width:100%;height:auto}.ww-map [data-region]{cursor:pointer}.ww-map [data-region]:focus{outline:2px solid var(--red)}
-</style><style>.ww-archive-card{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.ww-archive-card .art{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0}.ww-archive-card button{text-align:left}.ww-archive-card p{margin:5px 0}</style></head><body>
+</style><style>.ww-archive-card{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.ww-archive-card .art{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0}.ww-archive-card button{text-align:left}.ww-archive-card p{margin:5px 0}</style><style>
+.ww-reader-tools,.ww-tip-item,.ww-question{border-top:1px solid var(--line);margin:16px 0;padding:12px 0}
+.ww-question{border:1px solid var(--line);padding:12px}.ww-question legend{padding:0 6px}
+.ww-reader-tools button,.ww-edition-print{border:1px solid var(--line);padding:8px 12px;margin:4px}
+#ww-print{display:none}
+@media print{
+ body:has(#ww-print article)>:not(#ww-print){display:none!important}
+ #ww-print:has(article){display:block;color:#111;background:#fff}
+ #ww-print article{break-before:auto;margin-top:1em}
+ #ww-print .art{max-width:360px;max-height:240px;print-color-adjust:exact}
+ #ww-print a{overflow-wrap:anywhere}
+}
+</style></head><body>
 <header><div class="wrap"><div class="top">
 <div class="date"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="14" cy="14" r="12"/><ellipse cx="14" cy="14" rx="6" ry="12"/><path d="M2 14h24M4 7Q14 12 24 7M4 21Q14 16 24 21"/></svg><span id="today"></span></div>
 <a href="./" class="logo"><svg viewBox="0 0 11850 1590" role="img" aria-label="WILDWIRE" fill="currentColor"><path d="M744 1540 205 59H33V20H1716V59H1180L1580 1176L1992 59H1806V20H2207V59H2036L1491 1540H1398L859 59H558L958 1176L1138 691L1161 754L867 1540ZM1341 600 1305 574 1508 32 1551 38ZM2290 1520V1481H2511V59H2290V20H3061V59H2821V1481H3061V1520ZM3157 1520V1481H3338V59H3157V20H3828V59H3649V1481H3845Q3955 1481 4033.0 1452.5Q4111 1424 4162.5 1370.5Q4214 1317 4242.5 1241.0Q4271 1165 4282 1070H4322V1520ZM5067 20Q5305 20 5475.0 114.5Q5645 209 5736.0 378.0Q5827 547 5827 770Q5827 938 5773.0 1075.5Q5719 1213 5618.5 1312.5Q5518 1412 5378.0 1466.0Q5238 1520 5067 1520H4426V1481H4607V59H4426V20ZM4918 1481H5067Q5183 1481 5261.5 1426.0Q5340 1371 5387.5 1273.5Q5435 1176 5456.0 1047.0Q5477 918 5477 770Q5477 622 5453.0 493.0Q5429 364 5380.0 266.5Q5331 169 5253.5 114.0Q5176 59 5067 59H4918ZM6671 1540 6132 59H5960V20H7643V59H7107L7507 1176L7919 59H7733V20H8134V59H7963L7418 1540H7325L6786 59H6485L6885 1176L7065 691L7088 754L6794 1540ZM7268 600 7232 574 7435 32 7478 38ZM8217 1520V1481H8438V59H8217V20H8988V59H8748V1481H8988V1520ZM9445 760V736H9735Q9831 736 9895.5 701.0Q9960 666 9992.5 591.0Q10025 516 10025 396Q10025 277 9992.5 202.5Q9960 128 9895.5 93.5Q9831 59 9735 59H9084V20H9785Q9951 20 10077.5 60.0Q10204 100 10275.0 183.0Q10346 266 10346 396Q10346 526 10279.0 606.0Q10212 686 10086.5 723.0Q9961 760 9785 760ZM9084 1520V1481H9796V1520ZM9285 1499V41H9595V1499ZM10275 1535Q10173 1535 10114.5 1503.0Q10056 1471 10028.5 1417.0Q10001 1363 9993.0 1295.5Q9985 1228 9984.5 1155.5Q9984 1083 9978.5 1015.5Q9973 948 9951.0 894.0Q9929 840 9878.0 808.0Q9827 776 9735 776H9445V755H9895Q10034 755 10115.0 794.0Q10196 833 10236.0 898.0Q10276 963 10289.0 1040.5Q10302 1118 10302.0 1195.0Q10302 1272 10305.0 1337.0Q10308 1402 10327.0 1441.5Q10346 1481 10397 1481Q10429 1481 10455.0 1474.0Q10481 1467 10502 1457L10515 1495Q10491 1508 10426.5 1521.5Q10362 1535 10275 1535ZM10601 1520V1481H10782V59H10601V20H11751V430H11712Q11697 323 11647.5 239.0Q11598 155 11514.5 107.0Q11431 59 11314 59H11093V1481H11294Q11431 1481 11522.5 1431.0Q11614 1381 11665.5 1289.0Q11717 1197 11732 1070H11771V1520ZM11401 994Q11386 927 11349.5 875.0Q11313 823 11262.0 793.0Q11211 763 11154 763H11042V725H11154Q11211 725 11262.0 697.5Q11313 670 11349.5 620.5Q11386 571 11401 504H11441V994Z"/></svg>
@@ -87,7 +99,7 @@ footer{background:var(--ink);color:var(--paper);padding:30px 4%;gap:20px}
 <aside class="rail"><div class="row"><h1>On the Wire</h1><button id="refresh" aria-label="Refresh feeds" title="Refresh feeds"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M21 10A9 9 0 1 0 20 17M21 4V10H15"/></svg></button></div><div id="wire"></div></aside></div>
 <section id="reader" hidden></section><section id="bottom"><h1 id="title"></h1><div id="state" role="status"></div><div class="list"></div></section></main>
 <footer><b>WILDWIRE</b><span>News summaries and original articles. Sources are credited on each story. Artwork is illustrative.</span><a href="#">Back to top ↑</a></footer>
-<script>
+<section id="ww-print"></section><script>
 const $=s=>document.querySelector(s), book='<svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2H15V19L9 15L3 19Z"/></svg>', sections=['Home','The Latest','U.S.','World','Weird & Wonderful','Science','Top Picks'];
 const picks=[
 [2,"The Raccoon Who Broke Into a Liquor Store","By morning, the whisky bottles were broken, the shop was a mess, and the culprit was asleep on the bathroom floor.","us-news/2025/dec/03/drunk-raccoon-virginia-liquor-store","Dec 3, 2025"],
@@ -203,7 +215,7 @@ async function refresh(){
  $('#state').textContent=results.length?'Feeds checked at '+new Date().toLocaleTimeString()+' · Updates every 10 minutes':news.length?'Feeds unavailable. Showing cached headlines and editorial picks.':'Feeds unavailable. Showing editorial picks.'
  }finally{busy=false;$('#refresh').disabled=false}
 }
-async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;let generated=[];try{const g=await fetch('/api/editorial');if(g.ok){const j=await g.json();if(Array.isArray(j))generated=j}}catch{}editorial=[...new Map([...generated,...a].map(x=>[x.url,x])).values()].filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,desc:s.summary||s.desc||'',art:null}));render();if(!activeStory&&wwRoutedHash()&&(!wwResults.length||wwPanel.hidden))wwRoute()}catch{}}
+async function loadEditorial(){try{const r=await fetch('./articles.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;let generated=[];try{const g=await fetch('/api/editorial');if(g.ok){const j=await g.json();if(Array.isArray(j))generated=j}}catch{}editorial=[...new Map([...generated,...a].map(x=>[x.url,x])).values()].filter(s=>s&&typeof s.title==='string'&&typeof s.source==='string'&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)&&Number.isInteger(s.cat)&&s.cat>=2&&s.cat<=5).map(s=>({...s,deck:s.desc,desc:s.summary||s.desc||'',art:null}));render();if(!activeStory&&wwRoutedHash()&&(!wwResults.length||wwPanel.hidden))wwRoute()}catch{}}
 $('#refresh').onclick=()=>{refresh();loadEditorial()};render();loadEditorial();refresh();setInterval(()=>{refresh();loadEditorial()},600000)
 
 const wwAll=()=>[...new Map([...picks.filter(s=>s.summary||s.desc),...editorial.filter(s=>s.summary||s.owned&&s.body)].map(x=>[x.url,x])).values()];
@@ -217,7 +229,7 @@ function wwInRegion(story,region){
  if(/venezuelan-new-year-grapes$/.test(slug))return region===0;
  return pattern.test([story.title,story.summary||story.desc].join(' '));
 }
-const wwFeatures=['The Daily Weird','Where It Happened','Strange But True','The Florida Files','This Day in Weird History','The Unexplained','Weirdness Meter','Trending Now','Breaking News','Surprise Me','Send a Tip','Daily Newsletter','Today’s Edition','The Follow-Up','The Sunday Seven'];
+const wwFeatures=['The Daily Weird','Where It Happened','Strange But True','The Florida Files','This Day in Weird History','The Unexplained','Weirdness Meter','Trending Now','Breaking News','Surprise Me','Send a Tip','Daily Newsletter','Today’s Edition','The Follow-Up','The Sunday Seven','The WILDWIRE Quiz','Story Trails','Pick Tomorrow’s Cover','Editor’s Tip Inbox'];
 $('#ww-links').innerHTML=wwFeatures.map((x,i)=>'<button data-feature="'+i+'">'+esc(x)+'</button>').join('');
 let wwTick=0,wwCurrent=null;
 function wwTicker(){const a=editorial.filter(s=>s.summary||s.owned&&s.body);if(!a.length)return;wwCurrent=a[wwTick++%a.length];$('#ww-headline').textContent=wwCurrent.title}
@@ -248,6 +260,7 @@ if(i===11)body='<p>Read the latest editorial digest in your browser. Email subsc
 if(i===12)body=wwEdition(region);
 if(i===13)body=wwFollowUps(region);
 if(i===14)body=wwSunday();
+if(i>=15)body=wwExtrasPanel(i);
 wwResults=i<12?a:wwResults;wwPanel.innerHTML='<div class="row"><h2>'+wwFeatures[i]+'</h2><button id="ww-dismiss" aria-label="Close section">×</button></div>'+body+((i<9&&i!==1||i===1&&region!=null)?wwList(a):'');
 }
 async function wwLoadHistory(){
@@ -262,8 +275,8 @@ async function wwLoadHistory(){
 wwPanel.addEventListener('change',e=>{if(e.target.id==='ww-history-date')wwLoadHistory()});
 $('#ww-links').onclick=e=>{const b=e.target.closest('[data-feature]');if(b){
  const feature=Number(b.dataset.feature);
- if(feature===12||feature===13||feature===14){
-  const hash=['#edition','#follow-up','#sunday-seven'][feature-12];
+ if(feature>=12){
+  const hash=['#edition','#follow-up','#sunday-seven','#quiz','#trails','#cover-vote','#editor-inbox'][feature-12];
   if(location.hash===hash)wwRoute();else location.hash=hash;
   return;
  }
@@ -300,7 +313,7 @@ wwPanel.onsubmit=async e=>{
  }catch{status.textContent='Your tip could not be sent. Please try again.'}
  finally{submit.disabled=false}
 };
-const wwOpen=openStory;openStory=function(s){wwPanel.hidden=true;const v=wwRead('ww-views');v[s.url]=(v[s.url]||0)+1;wwSave('ww-views',v);wwOpen(s);const update=wwUpdates.find(x=>x.story===wwSlug(s));if(update){
+const wwOpen=openStory;openStory=function(s){wwPanel.hidden=true;const v=wwRead('ww-views');v[s.url]=(v[s.url]||0)+1;wwSave('ww-views',v);wwOpen(s);wwReaderExtras(s);const update=wwUpdates.find(x=>x.story===wwSlug(s));if(update){
  const related=document.createElement('p');
  related.innerHTML='<a href="#follow-up='+encodeURIComponent(update.story)+'">Read the follow-up →</a>';
  $('#reader').append(related);
@@ -346,7 +359,7 @@ function wwEdition(day){
  const scheduled=edition.find(s=>selected===s.featuredFrom?.slice(0,10));
  const lead=scheduled||edition.find(s=>s.featured)||edition[0];
  const ordered=[lead,...edition.filter(s=>s!==lead)];
- return '<p class="ww-note">'+wwDateLabel(selected)+'</p><div class="ww-region">'+
+ return '<p class="ww-note">'+wwDateLabel(selected)+'</p><div class="ww-region"><button type="button" data-print-issue="'+selected+'">Print edition</button>'+
   (dates[index+1]?'<a href="#edition='+dates[index+1]+'">← Previous edition</a>':'')+
   (dates[index-1]?'<a href="#edition='+dates[index-1]+'">Next edition →</a>':'')+
   '</div><div class="ww-edition-lead">'+wwStoryLink(lead,lead.title)+storyArt(lead)+'</div>'+
@@ -381,7 +394,7 @@ function wwSunday(){
 }
 
 function wwRoutedHash(){
- return /^#(?:edition|follow-up|sunday-seven|article)(?:=|$)/.test(location.hash);
+ return /^#(?:edition|follow-up|sunday-seven|quiz|trails|cover-vote|editor-inbox|article)(?:=|$)/.test(location.hash);
 }
 
 function wwRoute(){
@@ -410,8 +423,9 @@ function wwRoute(){
   }
   return;
  }
- const feature={edition:12,'follow-up':13,'sunday-seven':14}[route];
+ const feature={edition:12,'follow-up':13,'sunday-seven':14,quiz:15,trails:16,'cover-vote':17,'editor-inbox':18}[route];
  wwShow(feature,value||undefined);
+ if(feature===17)wwPublicPoll($('#ww-public-poll'));
  wwPanel.scrollIntoView({block:'nearest'});
 }
 
@@ -419,6 +433,221 @@ window.addEventListener('hashchange',()=>{
  if(wwRoutedHash())wwRoute();
  else{wwPanel.hidden=true;if(activeStory)go(page)}
 });
+const wwTrailDefs=[
+ ['Animals Where They Don’t Belong',['2027-01-01-somerset-wildcat-kittens','2026-12-29-kirinda-elephant-rescue','2026-12-31-rhode-island-mystery-kingbird']],
+ ['Things Found in Unexpected Places',['2027-01-01-gilcrease-hidden-crucifix','2026-12-25-deep-clean-appliances','2026-12-29-toronto-letter-1967']]
+];
+
+function wwTrailStories(slugs){
+ return slugs.map(slug=>editorial.find(s=>wwSlug(s)===slug)).filter(Boolean);
+}
+
+function wwTrails(){
+ return wwTrailDefs.map(([name,slugs])=>{
+  const stories=wwTrailStories(slugs);
+  return '<article><h3>'+esc(name)+'</h3><ol>'+stories.map(s=>'<li>'+wwStoryLink(s)+'</li>').join('')+'</ol></article>';
+ }).join('');
+}
+
+function wwQuiz(){
+ const latest=editorial.map(wwEditionDate).filter(Boolean).sort().at(-1);
+ if(!latest)return '<p>Loading the quiz…</p>';
+ const cutoff=Date.parse(latest)-6*86400000;
+ const choices=editorial.filter(s=>s.deck&&Date.parse(wwEditionDate(s))>=cutoff);
+ return choices.slice(0,3).map((answer,i)=>{
+  const options=[answer,...choices.filter(s=>s!==answer).slice(i,i+2)];
+  options.push(...options.splice(0,i%options.length));
+  return '<fieldset class="ww-question"><legend>'+esc(answer.deck)+'</legend>'+
+   options.map(s=>'<button type="button" data-quiz="'+(s===answer)+'">'+esc(s.title)+'</button>').join('')+
+   '<p role="status" class="ww-quiz-result"></p><p class="ww-answer" hidden>Read the story: '+wwStoryLink(answer)+'</p></fieldset>';
+ }).join('')||'<p>A quiz will appear when this week’s stories are available.</p>';
+}
+
+async function wwShareCard(story,status){
+ const image=new Image();
+ image.src='./'+story.image;
+ await image.decode();
+ const canvas=document.createElement('canvas');
+ canvas.width=1200;canvas.height=900;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#f4efe2';ctx.fillRect(0,0,1200,900);
+ const height=Math.min(image.naturalHeight,image.naturalWidth/2);
+ const width=height*2;
+ ctx.drawImage(image,(image.naturalWidth-width)/2,(image.naturalHeight-height)/2,width,height,0,0,1200,600);
+ ctx.fillStyle='#a12f22';ctx.font='bold 31px Georgia';ctx.fillText('WILDWIRE',44,652);
+ ctx.fillStyle='#20201b';ctx.font='bold 47px Georgia';
+ let words=story.title.split(/\s+/),line='',y=713;
+ for(const word of words){
+  if(line&&ctx.measureText(line+' '+word).width>1112){ctx.fillText(line,44,y,1112);y+=51;line=word}
+  else line+=(line?' ':'')+word;
+ }
+ ctx.fillText(line,44,y,1112);
+ const link=location.origin+'/#article='+encodeURIComponent(wwSlug(story));
+ ctx.font='19px Arial';ctx.fillText(link,44,867,1112);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ if(!blob)throw Error('Image export failed');
+ const local=URL.createObjectURL(blob),anchor=document.createElement('a');
+ anchor.href=local;anchor.download=wwSlug(story)+'-share.png';anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(local),5000);
+ status.textContent='Share card downloaded.';
+}
+
+function wwReaderExtras(story){
+ const container=document.createElement('section');
+ container.className='ww-reader-tools';
+ const supportsCover=/^art\/[a-z0-9-]+\.webp$/.test(story.image||'');
+ const nextLinks=wwTrailDefs.flatMap(([name,slugs])=>{
+  const trail=wwTrailStories(slugs),i=trail.findIndex(s=>s.url===story.url);
+  return i>=0&&trail[i+1]?[ '<p>'+esc(name)+' · '+wwStoryLink(trail[i+1],'Next: '+trail[i+1].title)+'</p>']: [];
+ });
+ container.innerHTML=(supportsCover?'<button type="button" class="ww-share">Download share card</button><button type="button" class="ww-copy">Copy story link</button><p role="status"></p>':'')+nextLinks.join('');
+ if(!container.innerHTML)return;
+ $('#reader').append(container);
+ if(!supportsCover)return;
+ const status=container.querySelector('[role=status]');
+ container.querySelector('.ww-share').onclick=async e=>{
+  const button=e.currentTarget;button.disabled=true;
+  try{await wwShareCard(story,status)}catch{status.textContent='Could not create the share card.'}
+  finally{button.disabled=false}
+ };
+ container.querySelector('.ww-copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.origin+'/#article='+encodeURIComponent(wwSlug(story)));status.textContent='Story link copied.'}
+  catch{status.textContent='Could not copy the story link.'}
+ };
+}
+
+async function wwPrintIssue(day){
+ const stories=editorial.filter(s=>wwEditionDate(s)===day&&s.image&&(s.summary||s.owned&&s.body));
+ const print=$('#ww-print');
+ print.innerHTML='<h1>WILDWIRE</h1><p>'+wwDateLabel(day)+'</p>'+stories.map(s=>'<article><h2>'+esc(s.title)+'</h2>'+
+  storyArt(s).replace('loading="lazy"','loading="eager"')+
+  (s.summary||s.body).split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join('')+
+  '<p>'+esc(s.source)+' · <a href="'+esc(s.url)+'">'+esc(s.url)+'</a></p></article>').join('');
+ await Promise.allSettled([...print.querySelectorAll('img')].map(img=>img.decode()));
+ window.print();
+}
+
+async function wwRequest(path,{token,body}={}){
+ const headers={};
+ if(token)headers.Authorization='Bearer '+token;
+ if(body)headers['Content-Type']='application/json';
+ const response=await fetch(path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ const data=await response.json();
+ if(!response.ok)throw Error(data.error||'Request failed.');
+ return data;
+}
+
+async function wwPublicPoll(target){
+ try{
+  const {poll}=await wwRequest('/api/cover-vote');
+  if(!poll){target.textContent='There’s no open cover vote right now.';return}
+  const saved=wwRead('ww-cover-voted');
+  target.innerHTML='<p>Choose a cover for '+wwDateLabel(poll.date)+'. The editor makes the final selection.</p>'+
+   poll.choices.map((item,i)=>'<p>'+esc(item.title)+' <button data-vote="'+i+'" '+(saved[poll.id]?'disabled':'')+'>Vote</button></p>').join('')+
+   '<p role="status">'+(saved[poll.id]?'Your vote is recorded.':'')+'</p>';
+  target.onclick=async e=>{
+   const button=e.target.closest('[data-vote]');if(!button)return;
+   const buttons=[...target.querySelectorAll('[data-vote]')];
+   const status=target.querySelector('[role=status]');
+   buttons.forEach(b=>b.disabled=true);
+   try{
+    const voter=localStorage.getItem('ww-voter')||crypto.randomUUID();
+    localStorage.setItem('ww-voter',voter);
+    await wwRequest('/api/cover-vote',{body:{poll:poll.id,voter,choice:Number(button.dataset.vote)}});
+    wwSave('ww-cover-voted',{[poll.id]:true});status.textContent='Your vote is recorded.';
+   }catch(error){status.textContent=error.message;if(error.message!=='You already voted.')buttons.forEach(b=>b.disabled=false)}
+  };
+ }catch(error){target.textContent=error.message}
+}
+
+let wwEditorToken='';
+async function wwEditorLoad(cursor=''){
+ const tips=$('#ww-editor-tips'),poll=$('#ww-editor-poll');
+ if(!tips||!poll)return;
+ const token=wwEditorToken;
+ const [inbox,cover]=await Promise.allSettled([
+  wwRequest('/api/editor/tips?cursor='+encodeURIComponent(cursor),{token}),
+  wwRequest('/api/editor/cover-poll',{token})
+ ]);
+ if(token!==wwEditorToken||!tips.isConnected)return;
+ if(inbox.status==='rejected'){tips.textContent=inbox.reason.message;poll.textContent='';return}
+ const data=inbox.value;
+ tips.innerHTML='<h3>Reader tips</h3>'+(!data.tips.length?'<p>No tips on this page.</p>':'')+
+  data.tips.map(tip=>'<article class="ww-tip-item"><h4>'+esc(tip.title)+'</h4><p>'+esc(tip.location)+' · '+esc(tip.receivedAt)+'</p><p>'+esc(tip.details)+'</p><a href="'+esc(tip.url)+'" target="_blank" rel="noopener noreferrer">Open source</a><label> Status <select data-tip-id="'+esc(tip.id)+'">'+
+  ['new','follow-up','archived'].map(state=>'<option '+(state===tip.status?'selected':'')+'>'+state+'</option>').join('')+'</select></label><span role="status"></span></article>').join('')+
+  (cursor?'<button data-tips-page="">First page</button>':'')+(data.cursor?'<button data-tips-page="'+esc(data.cursor)+'">Next page</button>':'');
+ if(cover.status==='rejected'){poll.textContent=cover.reason.message;return}
+ wwEditorPoll(poll,cover.value);
+}
+
+function wwEditorPoll(target,{date,poll,counts}){
+ const options=editorial.filter(s=>s.image&&(s.summary||s.owned&&s.body)).map(s=>'<option value="'+esc(wwSlug(s))+'">'+esc(s.title)+'</option>').join('');
+ target.innerHTML='<h3>Cover vote</h3><p>'+wwDateLabel(date)+'</p>'+
+  (poll?'<ol>'+poll.choices.map((s,i)=>'<li>'+esc(s.title)+' — '+counts[i]+' votes</li>').join('')+'</ol>':
+  '<form id="ww-poll-form"><label>First story <select name="first">'+options+'</select></label><label>Second story <select name="second">'+options+'</select></label><button>Open tomorrow’s vote</button><p role="status"></p></form>')+
+  '<form id="ww-poll-results"><label>Issue date <input type="date" name="date" value="'+esc(date)+'" required></label><button>View results</button><p role="status"></p></form>';
+}
+
+function wwExtrasPanel(feature){
+ if(feature===15)return wwQuiz();
+ if(feature===16)return wwTrails();
+ if(feature===17)return '<div id="ww-public-poll" role="status">Loading the cover vote…</div>';
+ return '<form id="ww-editor-login"><label>Editor access token<input name="token" type="password" required autocomplete="off"></label><button>Open inbox</button><button type="button" id="ww-editor-lock">Lock</button></form><div id="ww-editor-tips" role="status"></div><div id="ww-editor-poll"></div>';
+}
+
+wwPanel.addEventListener('click',e=>{
+ const quiz=e.target.closest('[data-quiz]');
+ if(quiz){
+  const question=quiz.closest('fieldset'),correct=quiz.dataset.quiz==='true';
+  question.querySelector('.ww-quiz-result').textContent=correct?'Correct.':'The answer is below.';
+  question.querySelector('.ww-answer').hidden=false;
+  question.querySelectorAll('[data-quiz]').forEach(button=>button.disabled=true);
+ }
+ const print=e.target.closest('[data-print-issue]');
+ if(print)wwPrintIssue(print.dataset.printIssue);
+ const page=e.target.closest('[data-tips-page]');
+ if(page)wwEditorLoad(page.dataset.tipsPage);
+ if(e.target.id==='ww-editor-lock'){
+  wwEditorToken='';
+  $('#ww-editor-tips').textContent='Inbox locked.';
+  $('#ww-editor-poll').replaceChildren();
+ }
+});
+
+wwPanel.addEventListener('change',async e=>{
+ const select=e.target.closest('[data-tip-id]');if(!select)return;
+ const status=select.parentElement.nextElementSibling;
+ select.disabled=true;
+ try{
+  await wwRequest('/api/editor/tips',{token:wwEditorToken,body:{id:select.dataset.tipId,status:select.value}});
+  status.textContent=' Saved.';
+ }catch(error){status.textContent=' '+error.message}
+ finally{select.disabled=false}
+});
+
+wwPanel.addEventListener('submit',async e=>{
+ const form=e.target;
+ if(!['ww-editor-login','ww-poll-form','ww-poll-results'].includes(form.id))return;
+ e.preventDefault();
+ const data=new FormData(form);
+ if(form.id==='ww-editor-login'){
+  wwEditorToken=String(data.get('token'));form.reset();$('#ww-editor-tips').textContent='Loading tips…';
+  await wwEditorLoad();return;
+ }
+ const status=form.querySelector('[role=status]'),button=form.querySelector('button');
+ button.disabled=true;
+ try{
+  const creating=form.id==='ww-poll-form';
+  const payload=creating?{token:wwEditorToken,body:{choices:[data.get('first'),data.get('second')]}}:{token:wwEditorToken};
+  const result=await wwRequest('/api/editor/cover-poll'+(creating?'':'?date='+encodeURIComponent(data.get('date'))),payload);
+  if(creating)wwEditorPoll($('#ww-editor-poll'),result);
+  else status.textContent=result.poll?result.poll.choices.map((s,i)=>s.title+' — '+result.counts[i]+' votes').join(' · '):'No vote for this issue.';
+ }catch(error){status.textContent=error.message}
+ finally{button.disabled=false}
+});
+
+window.addEventListener('afterprint',()=>$('#ww-print').replaceChildren());
+
 wwRoute();
 
 </script></body></html>

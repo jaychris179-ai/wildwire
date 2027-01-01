@@ -144,8 +144,106 @@ async function receiveTip(request,env,url) {
  }
 }
 
+const editorResponse = (body, status = 200) =>
+ Response.json(body, {status, headers:{'Cache-Control':'no-store'}});
+
+function issueDay(offset = 0) {
+ const local = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',dateStyle:'short'}).format(new Date());
+ const day = new Date(local+'T12:00:00Z');
+ day.setUTCDate(day.getUTCDate()+offset);
+ return day.toISOString().slice(0,10);
+}
+
+async function authorizedEditor(request, env) {
+ if (typeof env.EDITOR_TOKEN !== 'string' || env.EDITOR_TOKEN.length < 32) return false;
+ const header = request.headers.get('Authorization') || '';
+ if (!header.startsWith('Bearer ') || header.length > 512) return false;
+ const hash = async value => new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));
+ const [expected,actual] = await Promise.all([hash(env.EDITOR_TOKEN),hash(header.slice(7))]);
+ let difference = 0;
+ for (let i=0;i<expected.length;i++) difference |= expected[i]^actual[i];
+ return difference === 0;
+}
+
+async function editorialTools(request, env, url) {
+ const action = url.pathname;
+ const kv = env.DIGEST;
+ const isEditor = action !== '/api/cover-vote';
+ const reply = editorResponse;
+ if (isEditor && !await authorizedEditor(request,env))
+  return reply({error:'Editor access is required.'},401);
+ if (request.method !== 'GET' && request.method !== 'POST')
+  return reply({error:'Method not allowed.'},405);
+ if (request.method === 'POST' && request.headers.get('Origin') !== url.origin)
+  return reply({error:'Origin not allowed.'},403);
+ const data = request.method === 'POST' ? await readTip(request) : null;
+
+ if (action === '/api/editor/tips') {
+  if (request.method === 'GET') {
+   const page = await kv.list({prefix:'tip:',limit:20,cursor:url.searchParams.get('cursor')||undefined});
+   const tips = await Promise.all(page.keys.map(async key => {
+    const tip = await kv.get(key.name,{type:'json'});
+    const status = await kv.get('tip-state:'+key.name);
+    return tip && {...tip,id:key.name,status:status||'new'};
+   }));
+   return reply({tips:tips.filter(Boolean),cursor:page.list_complete?'':page.cursor});
+  }
+  if (!/^tip:[0-9T:.Z-]+:[0-9a-f-]{36}$/.test(data?.id||'') || !['new','follow-up','archived'].includes(data?.status))
+   return reply({error:'Invalid tip or status.'},400);
+  if (!await kv.get(data.id)) return reply({error:'This tip has expired.'},404);
+  await kv.put('tip-state:'+data.id,data.status,{expirationTtl:7776000});
+  return reply({status:data.status});
+ }
+
+ if (action === '/api/editor/cover-poll') {
+  if (request.method === 'GET') {
+   const date = url.searchParams.get('date') || issueDay(1);
+   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return reply({error:'Invalid issue date.'},400);
+   const poll = await kv.get('cover-poll:'+date,{type:'json'});
+   if (!poll) return reply({date,poll:null});
+   const counts = [0,0];
+   let cursor;
+   do {
+    const page = await kv.list({prefix:'cover-ballot:'+poll.id+':',limit:1000,cursor});
+    for (const key of page.keys) if (key.metadata?.choice === 0 || key.metadata?.choice === 1) counts[key.metadata.choice]++;
+    cursor = page.list_complete ? undefined : page.cursor;
+   } while (cursor);
+   return reply({date,poll,counts});
+  }
+  if (!Array.isArray(data?.choices) || data.choices.length!==2 ||
+      new Set(data.choices).size!==2 || data.choices.some(slug=>typeof slug!=='string'||!/^[a-z0-9-]{1,150}$/.test(slug)))
+   return reply({error:'Choose two different illustrated stories.'},400);
+  const response = await env.ASSETS.fetch(new Request(url.origin+'/articles.json'));
+  if (!response.ok) return reply({error:'The story archive is unavailable.'},503);
+  const archive = await response.json();
+  const choices = data.choices.map(slug=>archive.find(story=>
+   typeof story.image==='string' && story.image.replace(/^art\//,'').replace(/\.[a-z]+$/i,'')===slug &&
+   !!(story.summary||story.owned&&story.body)));
+  if (choices.some(story=>!story)) return reply({error:'Choose stories from the illustrated archive.'},400);
+  const date = issueDay(1);
+  if (await kv.get('cover-poll:'+date)) return reply({error:'Tomorrow’s poll is already open.'},409);
+  const poll = {id:crypto.randomUUID(),date,choices:choices.map((story,i)=>({slug:data.choices[i],title:story.title}))};
+  await kv.put('cover-poll:'+date,JSON.stringify(poll),{expirationTtl:2592000});
+  return reply({date,poll,counts:[0,0]},201);
+ }
+
+ const date = issueDay(1);
+ const poll = await kv.get('cover-poll:'+date,{type:'json'});
+ if (request.method === 'GET') return reply({poll});
+ if (!poll || data?.poll !== poll.id) return reply({error:'This poll is closed.'},409);
+ if (![0,1].includes(data.choice) || typeof data.voter!=='string' || !/^[0-9a-f-]{36}$/.test(data.voter))
+  return reply({error:'Invalid vote.'},400);
+ const key = 'cover-ballot:'+poll.id+':'+data.voter;
+ if (await kv.get(key)) return reply({error:'You already voted.'},409);
+ await kv.put(key,String(data.choice),{metadata:{choice:data.choice},expirationTtl:2592000});
+ return reply({received:true},201);
+}
+
 export default {async scheduled(event,env,ctx){ctx.waitUntil(digest(env))},async fetch(request,env,ctx){
  const u=new URL(request.url);
+ if(['/api/editor/tips','/api/editor/cover-poll','/api/cover-vote'].includes(u.pathname)){
+  try{return await editorialTools(request,env,u)}catch{return editorResponse({error:'The service is temporarily unavailable.'},503)}
+ }
  if(u.pathname==='/api/tips')return receiveTip(request,env,u);
  if(u.pathname==='/api/editorial'){if(request.method!=='GET')return new Response('Method not allowed',{status:405});return Response.json(await env.DIGEST.get('published',{type:'json'})||[],{headers:{'Cache-Control':'public, max-age=300'}})}
  if(u.pathname==='/api/history'){
