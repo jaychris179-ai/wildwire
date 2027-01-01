@@ -234,7 +234,7 @@ function card(s,n){
  const on=saved.some(x=>x.url===s.url),idx=items.push(s)-1,small=n>0,picture=storyArt(s);
  return '<article>'+(small?'<span class="num">'+n+'.</span>':'')+(picture?'<a aria-label="'+esc(s.title)+'" href="#story-'+idx+'" data-story="'+idx+'">'+picture+'</a>':'')+
  '<div class="row label"><span class="k">'+(page===0&&idx===0?'The Cover Story':esc(sections[s.cat]))+'</span><button aria-label="'+(on?'Remove bookmark':'Save story')+'" aria-pressed="'+on+'" data-id="'+idx+'">'+book+'</button></div>'+
- '<a href="#story-'+idx+'" data-story="'+idx+'">'+(small?'<h3>'+esc(s.title)+'</h3>':'<h2>'+esc(s.title)+'</h2>')+'</a>'+(!small&&s.desc?'<p>'+esc(s.desc)+'</p>':'')+
+ '<a href="#story-'+idx+'" data-story="'+idx+'">'+(small?'<h3>'+esc(s.title)+'</h3>':'<h2>'+esc(s.title)+'</h2>')+'</a>'+(!small&&s.desc?'<p>'+esc(s.deck||s.desc)+'</p>':'')+
  '<div class="src">'+esc(s.source)+(s.date?' <time> · '+esc(s.date)+'</time>':'')+'</div></article>'
 }
 let activeStory=null;
