@@ -125,7 +125,7 @@ main.wrap{margin-top:0}
 .lead .src:after{content:"Read story   ↗";display:block;margin-top:24px;pointer-events:none}
 .lead a:has(h2):after{content:"";position:absolute;inset:0}
 .lead button{position:relative;z-index:1;padding:5px}
-.side:before{content:"Editor's selections";display:block;padding:12px 0;border-block:1px solid;margin-bottom:20px;color:var(--red)}
+.side{grid-area:2/1}.rail{grid-row:2}.side:before{content:"Editor's selections";display:block;padding:12px 0;border-block:1px solid;margin-bottom:20px;color:var(--red)}
 .side h2{font-size:clamp(28px,3vw,50px)}
 .rail{border-left:1px solid var(--line);padding-left:26px;grid-column:2}
 .rail article{display:grid;grid-template-columns:1fr 32%;column-gap:12px}
