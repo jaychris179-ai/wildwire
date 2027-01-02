@@ -1,5 +1,59 @@
 [
   {
+    "cat": 3,
+    "title": "Devon’s Otters Have a Use for Your Christmas Tree",
+    "desc": "A rescue charity wants the real trees coming out of local living rooms this week.",
+    "summary": "For an otter in rehabilitation, a discarded Christmas tree is a whole collection of unfamiliar smells and textures. In north Devon, the UK Wild Otter Trust is asking neighbors to save their real trees for its enclosures.\n\nFounder Dave Webb told BBC Devon that investigating the branches keeps the animals occupied. He reckons even 20 or 30 trees would make a difference. Residents can arrange a drop-off or local pickup with the trust.\n\nThe charity cared for 31 otters in 2026. Drought forced it to pause releases for the first time since it began in 1998. With rivers low and fish affected, Webb worried about sending more hungry animals into the water. Some have since gone free following the return of rain.",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cme33qwrr452o",
+    "date": "2027-01-02",
+    "image": "art/2027-01-02-devon-otter-christmas-trees.webp",
+    "imageAlt": "A brown otter lifts its whiskers to a fir branch beside a Devon stream in a winter linocut.",
+    "featured": true,
+    "editionDate": "2027-01-02",
+    "owned": false
+  },
+  {
+    "cat": 2,
+    "title": "Rain Moves Pasadena’s New Year’s Day Traditions to January 2",
+    "desc": "For the first time, weather pushed both the Rose Parade and the Rose Bowl game off their usual day.",
+    "summary": "The flower-covered floats had already lost their Friday slot when the football game followed. Organizers moved both Pasadena events to Saturday, January 2, after a powerful storm swept across Southern California.\n\nThe Rose Parade had gone 137 years without a weather postponement. The game had never been postponed either. Overnight flooding and a forecast for more heavy rain weighed on the decision to delay kickoff.\n\nThe day before the scheduled parade, a tornado touched down in Altadena, about five miles from the stadium. The National Weather Service put its winds at a minimum of 75 miles per hour.",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o",
+    "date": "2027-01-01",
+    "redditPost": "https://www.reddit.com/r/CFB_v2/comments/1yz1kgv/",
+    "image": "art/2027-01-02-pasadena-rain-delay.webp",
+    "imageAlt": "Linocut of a red rose on a parade float in driving rain, with palms and stadium lights beyond.",
+    "editionDate": "2027-01-02",
+    "owned": false
+  },
+  {
+    "cat": 4,
+    "title": "The Python Was Behind the Toilet Paper",
+    "desc": "A Queensland family’s 2 a.m. call sent a snake catcher searching the bathroom.",
+    "summary": "The hiding place looked like a perfectly ordinary stockpile of bathroom supplies. Then a snake catcher shifted the packages of toilet paper and exposed a large coastal carpet python curled against the wall.\n\nSunshine Coast Snake Catchers 24/7 shared footage of the visit to the family’s home in Queensland, Australia. According to UPI, the catcher located the python around 2:30 in the morning, roughly half an hour after the call came in. The snake was taken back outside and released in a more suitable spot.",
+    "source": "United Press International",
+    "url": "https://www.upi.com/Odd_News/2026/12/31/australia-sunshine-coast-snake-catchers-python-toilet-paper/2721798736885/",
+    "date": "2026-12-31",
+    "image": "art/2027-01-02-queensland-bathroom-python.webp",
+    "imageAlt": "A gold and brown carpet python peers around stacked toilet rolls against green tiles in a linocut.",
+    "editionDate": "2027-01-02",
+    "owned": false
+  },
+  {
+    "cat": 2,
+    "title": "Florida Has Its Flamingos Back. Will They Nest?",
+    "desc": "A steady flock gives conservationists reason to watch the mudflats of Florida Bay.",
+    "summary": "One Florida Bay count turned up 62 flamingos in a single flock. That was in 2024, the year after Hurricane Idalia scattered hundreds of birds across Florida. Two years on, Audubon Florida’s Julie Wraithmell told the Guardian that the wild population appears stable.\n\nThe birds had nearly disappeared from the state by the early 1900s, when hunters prized their feathers for hats. Small groups began showing up again in remote stretches of the Everglades well before the hurricane.\n\nWhat researchers still haven’t documented is successful breeding. Flamingos nest in groups, so a colony would need to settle together on a suitable mudflat. Wraithmell says the timing and quantity of freshwater reaching the bay matter, as does the chance to raise chicks away from curious visitors.",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/us-news/2026/dec/31/flamingos-florida-breeding",
+    "date": "2026-12-31",
+    "image": "art/2027-01-02-florida-flamingo-flocks.webp",
+    "imageAlt": "Linocut of pink flamingos feeding in shallow water at sunset along a Florida mangrove shore.",
+    "editionDate": "2027-01-02",
+    "owned": false
+  },
+  {
     "cat": 2,
     "title": "Ocmulgee Mounds Becomes Georgia’s First National Park",
     "desc": "The new designation puts a spotlight on ancient earthworks and a landscape with enduring ties to the Muscogee people.",
@@ -10,7 +64,6 @@
     "redditPost": "https://www.reddit.com/r/PublicLands/comments/1yyhphg/",
     "image": "art/2027-01-01-ocmulgee-mounds-national-park.webp",
     "imageAlt": "Linocut of a grassy earthwork rising above the Ocmulgee River floodplain in Georgia",
-    "featured": true,
     "editionDate": "2027-01-01",
     "owned": false
   },
